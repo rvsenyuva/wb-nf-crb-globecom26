@@ -2,6 +2,9 @@
 
 **IEEE GLOBECOM 2026** — Signal Processing for Communications Track
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19487208.svg)](https://doi.org/10.5281/zenodo.19487208)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 R. V. Şenyuva, Maltepe University, Istanbul, Turkey
 
 ---
