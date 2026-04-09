@@ -17,11 +17,17 @@ matlab/
   wb_crb_globecom2026.m              — CRB computation (Figs. 2–4)
   wb_mismatch_heatmap_globecom2026.m — Covariance mismatch heatmap (Fig. 1)
 csv/
-  fig1_mismatch_heatmap.csv
-  fig2_crb_vs_bw.csv
-  fig3_crb_vs_range.csv
-  fig4_crb_vs_nrf.csv
-  simulation_parameters.csv
+  fig1_mismatch_summary.csv          — peak mismatch per bandwidth
+  fig1_mismatch_B100MHz.csv          — mismatch heatmap data, B = 100 MHz
+  fig1_mismatch_B400MHz.csv          — mismatch heatmap data, B = 400 MHz
+  fig1_mismatch_B800MHz.csv          — mismatch heatmap data, B = 800 MHz
+  fig1_alpha_B100MHz.csv             — subcarrier frequency ratios, B = 100 MHz
+  fig1_alpha_B400MHz.csv             — subcarrier frequency ratios, B = 400 MHz
+  fig1_alpha_B800MHz.csv             — subcarrier frequency ratios, B = 800 MHz
+  fig2_crb_vs_bw.csv                 — CRB vs bandwidth data
+  fig3_crb_vs_range.csv              — CRB vs range data
+  fig4_crb_vs_nrf.csv                — CRB vs N_RF data
+  simulation_parameters.csv          — full parameter table (Table I)
 figures/
   fig1_mismatch_heatmap.pdf
   fig2_crb_vs_bw.pdf
