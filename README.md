@@ -39,7 +39,7 @@ figures/
 
 ### Requirements
 
-- MATLAB R2022b or later (tested on R2025b)
+- MATLAB R2021a or later (tested on R2025b)
 - No additional toolboxes required
 
 ### Instructions
@@ -87,7 +87,7 @@ Both scripts produce PDF figures and CSV data files in the current directory. Ra
 
 ## Key Results
 
-- **Covariance mismatch:** Exceeds 5% at all tested bandwidths; reaches 64% at B = 100 MHz and 177% at B = 400 MHz.
+- **Covariance mismatch:** Exceeds 5% at all tested bandwidths; reaches 64% at B = 100 MHz, 177% at B = 400 MHz, and 194% at B = 800 MHz.
 - **Data diversity:** Dominant CRB gain mechanism, scaling as 10·log₁₀(K_s) dB (~27.1 dB at K_s = 512).
 - **Geometric diversity:** Secondary gain of +0.70 dB (range) at B = 400 MHz, growing with fractional bandwidth.
 - **Compression gap:** ~12.6 dB at N_RF = 16, narrowing to ~9.4 dB at N_RF = 32.
@@ -109,7 +109,7 @@ If you use this code, please cite:
 
 ## Related Work
 
-- **Paper B (narrowband predecessor):** R. V. Şenyuva, "Covariance-Domain Near-Field Channel Estimation under Hybrid Compression: USW/Fresnel Model, Curvature Learning, and KL Covariance Fitting," *IEEE Trans. Wireless Commun.*, submitted Mar. 2026.
+- **Paper B (narrowband predecessor):** R. V. Şenyuva, "Covariance-Domain Near-Field Channel Estimation under Hybrid Compression: USW/Fresnel Model, Curvature Learning, and KL Covariance Fitting," *IEEE Trans. Wireless Commun.*, submitted Mar. 2026. [Online]. Available: https://arxiv.org/abs/2603.28918.
 
 ## License
 
