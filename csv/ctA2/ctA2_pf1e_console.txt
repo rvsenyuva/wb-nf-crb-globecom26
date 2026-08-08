@@ -1,0 +1,79 @@
+=====================================================================
+  CT-A2 STAGE 0, PF-1e -- CROSS-TABULATIONS (post-processing only)
+  Re-executes author-side the analyses requested at the Sol
+  consultation, so the CG-1 record closes as P-RUN.
+=====================================================================
+
+--- 1. CG-1 decomposition of capture failures, K_COARSE = 8 ------
+  A capture failure is EITHER no qualifying local minimum within
+  +/-3 cells of the truth, OR one exists and ranks below N_CAND.
+  These are the two positions recorded as disputed at CG-1.
+
+  processor     fail   no-min  rk<=1e3   rk>1e3  noMinFr
+  matched         49       26       16        7   0.5306  Wilson95 [0.394, 0.663]
+  mismatched      69       48       14        7   0.6957  Wilson95 [0.579, 0.792]
+
+  READING. If the Wilson interval contains 0.5 the observed
+  majority is not established and the honest statement is that BOTH
+  mechanisms operate, with absence the slightly larger OBSERVED
+  component. If it excludes 0.5, absence dominates.
+
+--- 2. Existence transitions -------------------------------------
+  P(repair) = P(E_hi = 1 | E_lo = 0): missing minima CREATED by the
+              richer detection surface.
+  P(loss)   = P(E_hi = 0 | E_lo = 1): minima DESTROYED by it.
+  A large P(repair) with a small P(loss) is genuine repair. Similar
+  values in both directions would indicate only a marginal-rate
+  shift on a noise-driven surface.
+
+  processor   pair          n00    n01    n10    n11  P(repair)    P(loss)
+  matched      8->16          5     21      6     68      0.808      0.081
+  matched     16->24          0     11      8     81      1.000      0.090
+  mismatched   8->16         19     29     16     36      0.604      0.308
+  mismatched  16->24          8     27     10     55      0.771      0.154
+
+  NOTE. A nonzero P(loss) means the effect is NOT monotone per
+  trial: the local-minimum structure is noise-driven, so "more
+  detection subcarriers create basins" is a statement about RATES,
+  not about individual realisations. Record it that way.
+
+--- 3. Paired matched vs mismatched, identical trials ------------
+  Both processors see the SAME eigenvector stack, so a paired table
+  isolates the effect of the assumed manifold. McNemar uses only the
+  discordant cells, which is what makes a modest count difference
+  decisive. Two-sided p from erfc(sqrt(chi2/2)), one d.o.f.
+
+  quantity           M0X0   M0X1   M1X0   M1X1       chi2            p
+  EXISTS               15     11     33     41    11.0000     9.11e-04
+  CAPTURED(200)        38     11     31     20     9.5238     2.03e-03
+
+  M1X0 counts trials where the matched processor succeeds and the
+  mismatched one fails; M0X1 is the reverse. A large asymmetry is
+  the paired evidence for degraded threshold-region robustness.
+  It does NOT establish a threshold SHIFT of any particular size:
+  that requires resolving the transition, which the sweep grid does.
+
+--- 4. MAXIT trials at maxit = 400 -------------------------------
+  Four candidate explanations were put forward: nearly stationary
+  but narrowly missing the formal rule; still moving materially;
+  stalled at a boundary or projected step; or converging inside an
+  already-wrong basin. The columns below discriminate among them.
+  "Still moving" is excluded independently by the PF-1d maximum
+  displacement, 8.3597e-03 (omega) and 2.9841e-02 (kappa) mainlobes
+  over ALL trials, which bounds every subset.
+
+  processor   nMAXIT captured  cert_pass    gross   boundary    lambda2 max
+  matched          4        0          3        4          0     2.7987e-09
+               MAXIT rate 0.0400, Wilson95 [0.0157, 0.0984]
+  mismatched      21        5         17       17          0     1.0914e-06
+               MAXIT rate 0.2100, Wilson95 [0.1417, 0.2998]
+
+  REPORTING RULE, binding. These trials are NONSTATIONARY by the
+  definition in the stopping rule. Neither a small Newton decrement
+  nor a passing model-free certificate overrides that. Their outputs
+  REMAIN in the primary all-trial MSE, but the estimator must never
+  be described as having converged in all trials.
+
+CSV written: ctA2_pf1e_crosstabs.csv
+All values above are P-RUN and may enter the closure record.
+=====================================================================

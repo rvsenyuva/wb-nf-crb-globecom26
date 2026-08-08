@@ -1,0 +1,45 @@
+=====================================================================
+  CT-A FIGURE -- rendering ctA2_sweep_summary.csv
+=====================================================================
+
+--- Plotted values (all P-RUN, from ctA2_sweep_summary.csv) ------
+     SNR    sqrtCRB_r       RMSE_m    cap_m       RMSE_x    cap_x
+   -20.0  1.09765e-01  2.38983e+01   0.4643  2.90964e+01   0.2886
+   -17.5  6.54442e-02  4.23355e+00   0.8921  8.44444e+00   0.6829
+   -15.0  4.02404e-02  5.26763e-02   1.0000  1.58301e-01   0.9671
+   -10.0  1.70875e-02  1.84502e-02   1.0000  2.89057e-02   1.0000
+    -5.0  8.37521e-03  8.75305e-03   1.0000  1.55400e-02   1.0000
+     0.0  4.46626e-03  4.55074e-03   1.0000  8.66449e-03   1.0000
+     5.0  2.46653e-03  2.50983e-03   1.0000  6.04661e-03   1.0000
+    10.0  1.37892e-03  1.40222e-03   1.0000  5.12102e-03   1.0000
+
+--- Open-marker points (capture below 0.99) ----------------------
+  matched      -20.0 dB  capture 0.4643, gross 0.4400, N_MC 1400
+  matched      -17.5 dB  capture 0.8921, gross 0.0407, N_MC 1400
+  mismatched   -20.0 dB  capture 0.2886, gross 0.7186, N_MC 1400
+  mismatched   -17.5 dB  capture 0.6829, gross 0.1729, N_MC 1400
+  mismatched   -15.0 dB  capture 0.9671, gross 0.0064, N_MC 1400
+
+--- Numbers the caption needs ------------------------------------
+  At -20 dB: matched capture 0.4643 / gross 0.4400;
+             mismatched capture 0.2886 / gross 0.7186
+  N_MC per point: 1400 1400 1400 600 600 600 600 600 
+  Joint-gap half-width achieved, matched: 0.524 2.225 0.246 0.345 0.322 0.325 0.357 0.307 dB
+
+--- Caption checklist, NOT a drafted caption ---------------------
+  The caption is written in the prose session. It must state:
+   1. all trials are included, gross and boundary outcomes among
+      them; no conditional RMSE is plotted;
+   2. open markers identify the threshold region, with the -20 dB
+      capture and gross rates given;
+   3. that the large separation there reflects global estimator
+      breakdown and is NOT interpreted as looseness of the bound;
+   4. one sentence on finite-sample scatter (PF-3).
+  It must NOT contain: attainment, efficiency, tightness, or the
+  phrase "bound-attainability check". Use "the bound has the
+  correct scale and SNR dependence".
+  Call the ordinate the COMPRESSED-DOMAIN CRB derived in the paper,
+  not "the stochastic CRB".
+
+Written: ctA_fig.pdf, ctA_fig.png
+=====================================================================

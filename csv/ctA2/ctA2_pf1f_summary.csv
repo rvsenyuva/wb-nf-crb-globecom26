@@ -1,0 +1,14 @@
+key,value
+mean_delta,-3.46944695195361e-18
+mean_delta_sq,1.75319598214286e-05
+control_d_omega,-2.09308126386532e-11
+control_d_kappa,-4.04926743177714e-13
+testA_d_omega,-0.00032902507334942
+testA_d_kappa,8.81555993617134e-07
+testA_d_r_m,-0.00439151761039192
+testA_d_theta_deg,0.0093345223654282
+testA_worst_ratio_dev,0.0321404321042205
+testA_signs_ok,1
+testC_slope_r,1.91406360801076
+testC_slope_omega,1.89413518506483
+testC_t0_ok,1

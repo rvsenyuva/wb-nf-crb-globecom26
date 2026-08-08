@@ -1,0 +1,76 @@
+=============================================================
+  CT-A1 BLOCK E2 -- SMOKE TEST v2 (no gates, no manuscript values)
+=============================================================
+
+  M=256  N_RF=16  fc=28 GHz  N_snap=64
+  theta=40 deg  r=5 m  omega_0=2.406599594825865  kappa_0=6.953734324077077e-04
+  s0=8.414980322115517e-03  c_chirp=3.4768671620385386e-03
+  g_omega=-5.901590894118 m   g_kappa=-7190.381120 m   [BOTH NEGATIVE]
+  Section 2 constants: OK
+
+  al_ES: K_s=64   mean(delta^2)=1.753195982142857e-05   OK
+  ||T_W G_W T_W^H - I||_F = 1.062e-15   (S0-C: 1.062e-15)
+  ||a_k||^2               = 256.0000000000   (must be 256)
+  mean ||b_k||^2          = 18.3141      (S0-C: 18.31)
+
+  idx_c = [1 10 19 28 37 46 55 64]   pairwise sums = 65   OK
+  omega grid 1534 pts, kappa grid 288 pts, N_CAND=200, K_COARSE=8
+
+  -- generating eigenvectors --
+    noise-free : unit-norm max err = 3.331e-16
+    10 dB      : gamma = 183.1409   (S0-C seed 42: 183.1)
+    10 dB      : measured/nominal noise power - 1 = +4.6882e-03
+    10 dB      : mean |s|^2 = 0.998532  (must be ~1)
+    10 dB      : eigengap ratio, min 62.04  median 90.96
+
+  -- running estimator on a batch of 2 --
+    elapsed 1.44 s for 2 trials
+
+  trial        d_omega/sigma  d_kappa/sigma     r_hat [m]        Chat  iters   vrd  cert  capt
+  noise-free      -1.916e-06     -2.113e-06   5.000000003   1.006e-16      2    OK     1     1
+  SNR 10 dB       -4.546e-01      9.152e-01   4.998768616   1.264e-03      2    OK     1     1
+
+  predicted floor f = (N_RF-1)(gamma+1)/(N_snap gamma^2) = 1.286740e-03
+  measured Chat at 10 dB                                = 1.264364e-03
+  ratio measured/predicted                              = 0.9826
+
+  noise-free |r_hat/r_0 - 1|      = 6.070e-10   (E3 G-E1 asks <= 1e-6)
+  10 dB      |r_hat/r_0 - 1|      = 2.463e-04
+  stage2/stage3 cost mismatch max = 2.325e-16   (must be ~0)
+  RANK (stage-1 position of truth): [1 1]
+  lambda2:      [1.114e-17 6.959e-13]
+  ||g_s||_inf:  [6.01e-09 1.703e-06]
+  cond(H_s) max:[5.15555 5.15545]
+  terminal step [mainlobes]: [0.0002265 0.0002692]
+  accepted-step fraction:    [1 1]
+  certificate deltas (4 per trial):
+   1.0e-05 *
+
+    0.3583    0.3583    0.0695    0.0695
+    0.3582    0.3585    0.0695    0.0694
+
+
+  -- mismatched-model probe: alpha_model = 1 --
+    elapsed 1.13 s for 1 trial (single unique alpha)
+    d_omega/sigma = -3.2620e+01   d_kappa/sigma = +4.8146e+00
+    r_hat = 4.995474869 m   |r_hat/r_0 - 1| = 9.050e-04
+    Chat = 3.626671e-01   iters = 24   verdict = OK   cert = 1   capt = 1
+    NOTE: a displaced estimate here is the EXPECTED behaviour and
+          is what R4-8 measures. Only execution is being checked.
+
+  -- chunking / parfor determinism probe, 20 trials --
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 6 workers.
+    batch=8,   npar=6 : 13.34 s
+    batch=200, npar=0 : 2.32 s
+    max |eta_a - eta_b| = 0.000e+00   (must be exactly 0)
+    trial-independent cost  ~ 1.35 s per batch
+    marginal cost per trial ~ 0.049 s
+    => projected 200-trial cell ~ 11.1 s serial
+    captured 20/20   verdicts: OK
+    iters: min 2 median 2 max 2
+    RANK: max 1   cond(H_s) max 5.1564
+
+  -> ctA1_e2_smoke_v2.csv and ctA1_e2_smoke_v2_probe.csv written
+  Total elapsed: 18.7 s
+=============================================================

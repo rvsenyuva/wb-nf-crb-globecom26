@@ -1,0 +1,103 @@
+=====================================================================
+  CT-A1 BLOCK E4 -- TWO-CELL SANITY MONTE CARLO
+=====================================================================
+
+Configuration
+  M = 256, N_RF = 16, K_s = 64, N_snap = 64, B = 400 MHz
+  truth: theta_0 = 40.0 deg, r_0 = 5.0 m
+  grid : 1534 x 288, K_COARSE = 8, N_CAND = 200
+  cells: E4-a +10 dB (N_MC = 200), E4-b -15 dB (N_MC = 200)
+
+--- G-E4a-1: harness regression [BLOCKING] -----------------------
+  sigma_omega  = 1.091125e-05   (E3 P-RUN 1.091125e-05, rel 3.82e-07)
+  sigma_kappa  = 1.915020e-07   (E3 P-RUN 1.915020e-07, rel 7.63e-08)
+  sqrt(V_r)    = 1.378920e-03 m (E3 P-RUN 1.378920e-03, rel 9.26e-09)
+  sigma_theta  = 3.095848e-04 deg  (full-Jacobian, omega-only map)
+  F-A1         = -0.00445 dB (must be within 0.01; NOT to be tightened)
+  gamma(+10 dB) = 183.1409  (expect 183.1409)
+  gamma(-15 dB) = 0.5791  (expect 0.5790)
+  G-E4a-1: PASS
+
+--- E4-a: data generation ----------------------------------------
+  stack 16 x 64 x 200 generated in 1.19 s
+  noise power rel err: mean +6.231e-04, max abs 9.416e-03 (9.4 item 3)
+  unit-norm max err  : 2.220e-16
+
+--- E4-a: production run -----------------------------------------
+  200 trials in 16.56 s (0.083 s per trial)
+
+  RMSE versus matched bound, all 200 trials
+  param              RMSE      sqrt(CRB)     ratio   gap [dB]        95% CI [dB]
+  omega      1.164429e-05   1.091125e-05    1.0672     +0.565   [-0.304, +1.327]
+  kappa      1.777839e-07   1.915020e-07    0.9284     -0.646   [-1.394, +0.062]
+  theta      3.303835e-04   3.095848e-04    1.0672     +0.565   [-0.268, +1.302]
+  r [m]      1.278481e-03   1.378920e-03    0.9272     -0.657   [-1.359, +0.019]
+
+  gap_dB = 10 log10(MSE/CRB) = 20 log10(RMSE/sqrt(CRB)).
+  Bootstrap CI, 2000 resamples. At N_MC = 200 the 95% interval is
+  about +/-0.85 dB, so this cell CANNOT resolve the Section 12
+  efficiency prediction (+0.04 to +0.21 dB, D-17 correction
+  +0.012 dB at 10 dB). That is expected and is not a finding.
+
+  Health and taxonomy
+    cert_pass rate      1.0000      NONSTATIONARY  0.0000
+    BOUNDARY count      0           ILLCOND        0.0000
+    gross-error rate    0.0000  (FLAG above 0.01; never a FAIL)
+    capture rate        1.0000      RANK p95 1.0, max 1
+    n_iter  min 2, median 2.0, max 3
+    cond(H_s)  min 5.105, max 5.157
+    verdicts:  OK = 200
+
+--- Controls -----------------------------------------------------
+
+  C-1  tol_ml sweep (expected null: the step branch never fires)
+    tol_ml = 1e-06     rms [om ka r] = [0.000e+00 0.000e+00 0.000e+00] sigma   PASS
+    tol_ml = 1e-08     rms [om ka r] = [0.000e+00 0.000e+00 0.000e+00] sigma   PASS
+
+  C-1b tol_dec ladder, bracketing the production rung 2e-12
+    tol_dec = 2e-14    rms [om ka r] = [2.810e-04 2.295e-04 2.268e-04] sigma   PASS
+    tol_dec = 2e-10    rms [om ka r] = [1.367e-04 1.443e-04 1.378e-04] sigma   PASS
+    tol_dec = 2e-08    rms [om ka r] = [7.608e-03 7.083e-03 6.979e-03] sigma   PASS
+
+  C-2  terminal accepted step, partitioned by stop reason
+    CONVERGED      n = 200   median 1.6391e-04   p95 3.3295e-04  [mainlobes]
+    pile-up fraction (step_ml <= 2*tol_ml) = 0.0000
+
+  C-3  coarse grid doubled in both axes
+    grid doubled       rms [om ka r] = [3.216e-04 3.041e-04 2.996e-04] sigma   PASS
+    delta gap_r = +0.0000 dB
+
+  C-4  half-cell-shifted lattice
+    half-cell shift    rms [om ka r] = [3.322e-04 4.328e-04 4.333e-04] sigma   PASS
+    delta gap_r = -0.0005 dB
+    grid-memory fraction: median 2.8262e-06, p95 9.1225e-06 (criterion p95 <= 0.01)
+    trials with an unmoved coarse start: 0 of 200
+
+--- E4-b: capture only, -15 dB ------------------------------------
+  K_COARSE =  8 : capture 1.0000
+
+  Final configuration K_COARSE = 8
+    capture rate     1.0000
+    RANK  p50 1.0, p95 1.0, p99 1.0, max 1
+    cert_pass 1.0000, NONSTATIONARY 0.0000, BOUNDARY 0
+    verdicts:  OK = 200
+
+--- Validity gates -----------------------------------------------
+  G-E4a-1  harness regression        PASS
+  G-E4a-2  health and taxonomy       PASS
+  G-E4a-3  controls                  PASS
+  G-E4a-4  capture at +10 dB         PASS
+  G-E4b-1  capture at -15 dB         PASS
+
+  Gap is NOT gated. Measured range gap -0.657 dB -- within the 0 to 6 dB band.
+  Reported as measured. The estimator is not tuned (R3-1 claim
+  discipline). Permitted claim: the bound has the correct scale and
+  SNR dependence and is not vacuous. Forbidden: attainment,
+  efficiency, tightness.
+
+CSV written: ctA1_e4a_trials.csv, ctA1_e4a_summary.csv,
+             ctA1_e4a_controls.csv, ctA1_e4b_trials.csv,
+             ctA1_e4b_summary.csv
+
+Total runtime 189.8 s.
+=====================================================================

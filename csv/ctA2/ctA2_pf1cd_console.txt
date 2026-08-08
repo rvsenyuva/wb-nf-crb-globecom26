@@ -1,0 +1,107 @@
+=====================================================================
+  CT-A2 STAGE 0 -- PF-1c (existence) and PF-1d (maxit sufficiency)
+  DIAGNOSTICS ONLY. No configuration is changed. No RMSE, CRB or gap.
+=====================================================================
+
+Configuration
+  M = 256, N_RF = 16, K_s = 64, N_snap = 64, B = 400 MHz
+  cell : -20 dB, N_MC = 100, seed 20260901 (same stack as PF-1 v2)
+  truth grid cell: i0 = 1355 of 1534 (omega), j0 = 29 of 288 (kappa)
+
+--- Data generation ----------------------------------------------
+  gamma = 0.1831409 (reproduces PF-1 v2)
+  stack 16 x 64 x 100 regenerated; every comparison below is paired
+  with the PF-1 v2 numbers by construction.
+
+=====================================================================
+  PF-1c -- LOCAL-MINIMUM EXISTENCE WITHIN +/-3 CELLS OF THE TRUTH
+=====================================================================
+Replicates loc_qrow and loc_localmin verbatim (including TwT = Tw.'
+and the <= plateau convention) on a 9 x 9 window. Existence is
+INDEPENDENT of N_CAND: it asks whether the basin is a local minimum
+at all, not whether it survives retention.
+
+--- Capture reference runs (K_COARSE = 8) ------------------------
+  matched     N_CAND =  200 : capture 0.5100
+  matched     N_CAND = 1000 : capture 0.6700
+  mismatched  N_CAND =  200 : capture 0.3100
+  mismatched  N_CAND = 1000 : capture 0.4500
+
+--- Existence test -----------------------------------------------
+  matched     K_COARSE =  8 : EXISTS 0.7400
+  matched     K_COARSE = 16 : EXISTS 0.8900
+  matched     K_COARSE = 24 : EXISTS 0.9200
+  mismatched  K_COARSE =  8 : EXISTS 0.5200
+  mismatched  K_COARSE = 16 : EXISTS 0.6500
+  mismatched  K_COARSE = 24 : EXISTS 0.8200
+
+--- Blocking self-check ------------------------------------------
+  matched     N_CAND  200 : CAPTURED & ~EXISTS = 0 (must be 0)
+  matched     N_CAND 1000 : CAPTURED & ~EXISTS = 0 (must be 0)
+  mismatched  N_CAND  200 : CAPTURED & ~EXISTS = 0 (must be 0)
+  mismatched  N_CAND 1000 : CAPTURED & ~EXISTS = 0 (must be 0)
+  SELF-CHECK PASSED. The existence test reproduces the frozen
+  stage-1 local-minimum criterion.
+
+--- CG-1 adjudication (K_COARSE = 8) -----------------------------
+  processor     EXISTS   CAP200  CAP1000        ex0    ex1cap0    ex1cap1
+  matched       0.7400   0.5100   0.6700         26          7         67
+  mismatched    0.5200   0.3100   0.4500         48          7         45
+
+  ex0     : basin is NOT a local minimum -> consultant's mechanism
+  ex1cap0 : basin IS a local minimum, ranks below N_CAND = 1000
+            -> author's existence argument holds; failure is retention
+  Counts are against N_CAND = 1000, the more generous retention.
+
+  READING: mixed. Both mechanisms operate. Neither position is
+  cleanly vindicated; report both counts.
+  Existence trend with K_COARSE (matched): 8 -> 0.7400   16 -> 0.8900   24 -> 0.9200   
+
+=====================================================================
+  PF-1d -- maxit SUFFICIENCY, 200 vs 400 (K_COARSE = 8, N_CAND = 200)
+=====================================================================
+Reference from PF-1 v2, paired displacement 50 -> 200 in mainlobes:
+  matched     omega med 4.6238e-03, p95 3.6876e-02
+              kappa med 9.1085e-03, p95 9.9857e-02
+  mismatched  omega med 1.2809e-02, p95 8.1134e-02
+              kappa med 2.1794e-02, p95 1.4040e-01
+
+--- Processor: matched ---------------------------------------
+  maxit 200  (14.4 s)  CONVERGED 56, MAXIT 44, cert_pass 0.9000
+             n_iter med 189.0, max 200   lambda2 med 1.9864e-12, p95 5.3159e-09
+             gross rate 0.4100
+  maxit 400  (15.6 s)  CONVERGED 96, MAXIT 4, cert_pass 0.9900
+             n_iter med 189.0, max 400   lambda2 med 1.9162e-12, p95 1.9999e-12
+             gross rate 0.4100
+  PAIRED terminal displacement, maxit 200 -> 400, in mainlobes
+    omega : median 0.0000e+00, p95 9.1118e-04, max 8.3597e-03
+    kappa : median 0.0000e+00, p95 1.8945e-03, max 2.9841e-02
+    trials moving more than 0.5 mainlobe : 0 of 100
+    gross-error rate identical across budgets : YES (0.4100 vs 0.4100)
+    gross CLASSIFICATION bit-identical per trial : YES
+
+--- Processor: mismatched ---------------------------------------
+  maxit 200  (14.9 s)  CONVERGED 27, MAXIT 73, cert_pass 0.6600
+             n_iter med 200.0, max 200   lambda2 med 1.0514e-10, p95 1.8173e-07
+             gross rate 0.7400
+  maxit 400  (18.4 s)  CONVERGED 79, MAXIT 21, cert_pass 0.9600
+             n_iter med 256.5, max 400   lambda2 med 1.9617e-12, p95 2.4136e-10
+             gross rate 0.7400
+  PAIRED terminal displacement, maxit 200 -> 400, in mainlobes
+    omega : median 4.6412e-05, p95 5.3388e-03, max 1.9224e-01
+    kappa : median 1.0549e-04, p95 1.5744e-02, max 7.6899e-01
+    trials moving more than 0.5 mainlobe : 1 of 100
+    gross-error rate identical across budgets : YES (0.7400 vs 0.7400)
+    gross CLASSIFICATION bit-identical per trial : YES
+
+--- Budget verdict (matched, p95 ratio against the 50 -> 200 step) --
+  omega p95 ratio 0.0247, kappa p95 ratio 0.0190
+  The 200 -> 400 displacement is more than an order below the
+  50 -> 200 displacement. Convergence is established; the residual
+  MAXIT fraction is a stopping-rule artefact at a machine-tight
+  tol_dec, NOT a budget failure. maxit = 200 is SUFFICIENT.
+
+CSV written: ctA2_pf1c_exists.csv, ctA2_pf1d_trials.csv,
+             ctA2_pf1cd_summary.csv
+Total runtime 118.6 s.
+=====================================================================

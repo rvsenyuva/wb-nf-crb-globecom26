@@ -1,0 +1,12 @@
+key,value
+SNR_dB,-15
+gamma,0.579142526667643
+K_COARSE_final,8
+capture_rate,1
+cert_pass_rate,1
+nonstationary_frac,0
+boundary_frac,0
+rank_p50,1
+rank_p95,1
+rank_p99,1
+rank_max,1

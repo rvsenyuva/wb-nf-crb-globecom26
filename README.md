@@ -1,37 +1,37 @@
-# Wideband Compressed-Domain Cramér–Rao Bounds for Near-Field Channel Estimation under Hybrid XL-MIMO
+# Wideband Compressed-Domain Cramer-Rao Bounds for Near-Field XL-MIMO: Data and Geometric Diversity Decomposition
 
-**IEEE GLOBECOM 2026** — Signal Processing for Communications Track
+**IEEE GLOBECOM 2026** - Signal Processing for Communications Track. Accepted for publication. To appear 7-11 December 2026, Macau S.A.R., China.
 
 [![arXiv](https://img.shields.io/badge/arXiv-2604.08531-b31b1b.svg)](https://arxiv.org/abs/2604.08531)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19487208.svg)](https://doi.org/10.5281/zenodo.19487208)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-R. V. Şenyuva, Maltepe University, Istanbul, Turkey
+R. V. Senyuva, Maltepe University, Istanbul, Turkey
 
 ---
 
 ## Abstract
 
-Wideband OFDM extremely large-scale MIMO (XL-MIMO) in the near-field Fresnel regime produces per-subcarrier compressed covariances that diverge significantly from the narrowband centre-frequency model at practical 5G NR bandwidths, rendering single-frequency estimators biased. This paper derives the wideband compressed-domain Cramér–Rao bound (CRB) under hybrid analog–digital compression and decomposes the Fisher information gain into a dominant data-diversity component and a secondary geometric-diversity component. Results at 28 GHz with 256 antennas and bandwidths up to 800 MHz reveal that wideband processing provides 27+ dB CRB improvement over the narrowband bound.
+Wideband OFDM extremely large-scale MIMO (XL-MIMO) in the near-field Fresnel regime produces per-subcarrier compressed covariances that diverge significantly from the narrowband centre-frequency model at practical 5G NR bandwidths, rendering single-frequency estimators biased. This paper derives the wideband compressed-domain Cramer-Rao bound (CRB) under hybrid analog-digital compression and decomposes the Fisher information gain into a dominant data-diversity component and a secondary geometric-diversity component. Results at 28 GHz with 256 antennas and bandwidths up to 800 MHz reveal that wideband processing provides 27+ dB CRB improvement over the narrowband bound.
 
 ## Repository Contents
 
 ```
 matlab/
-  wb_crb_globecom2026.m              — CRB computation (Figs. 2–4)
-  wb_mismatch_heatmap_globecom2026.m — Covariance mismatch heatmap (Fig. 1)
+  wb_crb_globecom2026.m              - CRB computation (Figs. 2-4)
+  wb_mismatch_heatmap_globecom2026.m - Covariance mismatch heatmap (Fig. 1)
 csv/
-  fig1_mismatch_summary.csv          — peak mismatch per bandwidth
-  fig1_mismatch_B100MHz.csv          — mismatch heatmap data, B = 100 MHz
-  fig1_mismatch_B400MHz.csv          — mismatch heatmap data, B = 400 MHz
-  fig1_mismatch_B800MHz.csv          — mismatch heatmap data, B = 800 MHz
-  fig1_alpha_B100MHz.csv             — subcarrier frequency ratios, B = 100 MHz
-  fig1_alpha_B400MHz.csv             — subcarrier frequency ratios, B = 400 MHz
-  fig1_alpha_B800MHz.csv             — subcarrier frequency ratios, B = 800 MHz
-  fig2_crb_vs_bw.csv                 — CRB vs bandwidth data
-  fig3_crb_vs_range.csv              — CRB vs range data
-  fig4_crb_vs_nrf.csv                — CRB vs N_RF data
-  simulation_parameters.csv          — full parameter table (Table I)
+  fig1_mismatch_summary.csv          - peak mismatch per bandwidth
+  fig1_mismatch_B100MHz.csv          - mismatch heatmap data, B = 100 MHz
+  fig1_mismatch_B400MHz.csv          - mismatch heatmap data, B = 400 MHz
+  fig1_mismatch_B800MHz.csv          - mismatch heatmap data, B = 800 MHz
+  fig1_alpha_B100MHz.csv             - subcarrier frequency ratios, B = 100 MHz
+  fig1_alpha_B400MHz.csv             - subcarrier frequency ratios, B = 400 MHz
+  fig1_alpha_B800MHz.csv             - subcarrier frequency ratios, B = 800 MHz
+  fig2_crb_vs_bw.csv                 - CRB vs bandwidth data
+  fig3_crb_vs_range.csv              - CRB vs range data
+  fig4_crb_vs_nrf.csv                - CRB vs N_RF data
+  simulation_parameters.csv          - full parameter table (Table I)
 figures/
   fig1_mismatch_heatmap.pdf
   fig2_crb_vs_bw.pdf
@@ -59,7 +59,7 @@ figures/
    run('wb_mismatch_heatmap_globecom2026.m')
    ```
 
-3. Generate Figs. 2–4 (CRB analysis):
+3. Generate Figs. 2-4 (CRB analysis):
    ```matlab
    run('wb_crb_globecom2026.m')
    ```
@@ -72,27 +72,83 @@ figures/
 
 Both scripts produce PDF figures and CSV data files in the current directory. Random seed is fixed (`rng(42, 'twister')`) for exact reproducibility.
 
+## Revision Artefacts (Post-Submission CT-A Bound-Scale Check)
+
+Following reviewer comments requesting a bound-scale and SNR-dependence check,
+the estimator validation below (tasks CT-A1, CT-A2) was performed against the
+wideband compressed-domain CRB derived in this paper. This is a check of
+bound scale and SNR dependence; it does not assert bound tightness or
+efficiency at every SNR.
+
+### Configuration
+
+| Parameter | Value |
+|---|---|
+| f_c | 28 GHz |
+| M | 256 |
+| N_RF | 16 |
+| K_s | 64 |
+| N_snap | 64 |
+| B | 400 MHz |
+| theta_0 | 40 deg |
+| r_0 | 5 m |
+| d | 1 |
+| Random seed | rng(42) (first random call in the combiner) |
+
+SNR grid: {-20, -17.5, -15, -10, -5, 0, 5, 10} dB.
+N_MC per point: 1400 at -20, -17.5, -15 dB; 600 at all other points.
+K_COARSE = 8, N_CAND = 200, maxit = 400.
+
+### Contents
+
+```
+matlab/ctA1/  - CT-A1 estimator validation (frozen estimator + smoke/validation/Monte Carlo scripts)
+matlab/ctA2/  - CT-A2 SNR sweep and pre-flight diagnostics
+csv/ctA1/     - CT-A1 CSV outputs and console logs
+csv/ctA2/     - CT-A2 CSV outputs and console logs
+figures/ctA_fig.pdf - CT-A2 sweep figure
+```
+
+`ctA2_sweep_trials.csv` (~13,600 rows) is the canonical trial-level record;
+`ctA2_sweep_summary.csv` is derived from it. The PF-1 scripts
+(`ctA2_pf1*`) are pre-flight diagnostics, not required to reproduce the
+figure.
+
+### Reproducing the CT-A2 figure
+
+```matlab
+cd matlab/ctA2
+run('ctA2_sweep.m')
+run('ctA2_ctA_figure.m')
+```
+
+Requires MATLAB R2025b, base MATLAB plus Parallel Computing Toolbox
+(`parfor`). No Statistics Toolbox is required: confidence intervals are
+nonparametric bootstraps, and the Wilson interval and McNemar p-value are
+closed-form. Sweep runtime is approximately 26 minutes on 6 parallel
+workers.
+
 ## Simulation Parameters
 
 | Parameter | Symbol | Value |
 |-----------|--------|-------|
 | Carrier frequency | f_c | 28 GHz |
-| Element spacing | d | λ_c / 2 |
+| Element spacing | d | lambda_c / 2 |
 | Array elements | M | 256 |
 | RF chains | N_RF | 16 (default) |
-| Subcarrier spacing | Δf | 120 kHz (5G NR numerology 3) |
-| Bandwidth sweep | B | 50–800 MHz |
+| Subcarrier spacing | Delta f | 120 kHz (5G NR numerology 3) |
+| Bandwidth sweep | B | 50-800 MHz |
 | Subcarriers (CRB) | K_s | 512 |
 | Paths | L | 1 |
-| Default angle | θ | 40° |
+| Default angle | theta | 40 deg |
 | Default range | r | 5 m |
-| SNR | — | 10 dB |
+| SNR | -- | 10 dB |
 | Snapshots | N | 64 |
 
 ## Key Results
 
 - **Covariance mismatch:** Exceeds 5% at all tested bandwidths; reaches 64% at B = 100 MHz, 177% at B = 400 MHz, and 194% at B = 800 MHz.
-- **Data diversity:** Dominant CRB gain mechanism, scaling as 10·log₁₀(K_s) dB (~27.1 dB at K_s = 512).
+- **Data diversity:** Dominant CRB gain mechanism, scaling as 10 x log10(K_s) dB (~27.1 dB at K_s = 512).
 - **Geometric diversity:** Secondary gain of +0.70 dB (range) at B = 400 MHz, growing with fractional bandwidth.
 - **Compression gap:** ~12.6 dB at N_RF = 16, narrowing to ~9.4 dB at N_RF = 32.
 
@@ -104,16 +160,46 @@ If you use this code, please cite:
 @inproceedings{senyuva2026wbcrb,
   author    = {\c{S}enyuva, R{\i}fat Volkan},
   title     = {Wideband Compressed-Domain {Cram\'{e}r--Rao} Bounds for
-               Near-Field Channel Estimation under Hybrid {XL-MIMO}},
+               Near-Field {XL-MIMO}: Data and Geometric Diversity Decomposition},
   booktitle = {Proc. IEEE Global Communications Conference (GLOBECOM)},
   year      = {2026},
-  address   = {Macau S.A.R., China}
+  address   = {Macau S.A.R., China},
+  note      = {Accepted for publication}
 }
 ```
 
 ## Related Work
 
-- **Paper B (narrowband predecessor):** R. V. Şenyuva, "Covariance-Domain Near-Field Channel Estimation under Hybrid Compression: USW/Fresnel Model, Curvature Learning, and KL Covariance Fitting," *IEEE Trans. Wireless Commun.*, submitted Mar. 2026. [Online]. Available: https://arxiv.org/abs/2603.28918.
+- **Wideband successor (companion journal paper):** R. V. Senyuva, "Wideband Near-Field Channel Estimation Under Hybrid Compression: Cross-Subcarrier KL Covariance Fitting With OFDM Fresnel Model," under review. [Online]. Available: https://arxiv.org/abs/2606.25101.
+
+  ```bibtex
+  @misc{senyuva2026wbclkl,
+    author = {\c{S}enyuva, R{\i}fat Volkan},
+    title  = {Wideband Near-Field Channel Estimation Under Hybrid Compression:
+              Cross-Subcarrier {KL} Covariance Fitting With {OFDM} Fresnel Model},
+    year   = {2026},
+    eprint = {2606.25101},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.IT},
+    note   = {Under review}
+  }
+  ```
+
+- **Narrowband predecessor:** R. V. Senyuva, "Covariance-Domain Near-Field Channel Estimation under Hybrid Compression: USW/Fresnel Model, Curvature Learning, and KL Covariance Fitting," under review. [Online]. Available: https://arxiv.org/abs/2603.28918.
+
+  ```bibtex
+  @misc{senyuva2026clkl,
+    author = {\c{S}enyuva, R{\i}fat Volkan},
+    title  = {Covariance-Domain Near-Field Channel Estimation under Hybrid
+              Compression: {USW}/Fresnel Model, Curvature Learning, and {KL}
+              Covariance Fitting},
+    year   = {2026},
+    eprint = {2603.28918},
+    archivePrefix = {arXiv},
+    primaryClass  = {eess.SP},
+    note   = {Under review}
+  }
+  ```
 
 ## License
 

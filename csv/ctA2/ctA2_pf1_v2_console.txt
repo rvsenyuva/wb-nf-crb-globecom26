@@ -1,0 +1,191 @@
+=====================================================================
+  CT-A2 STAGE 0, PF-1 v2 -- RECONNAISSANCE AT -20 dB
+  HEALTH PROBE ONLY. No RMSE, no CRB, no gap.
+=====================================================================
+
+Configuration
+  M = 256, N_RF = 16, K_s = 64, N_snap = 64, B = 400 MHz
+  truth: theta_0 = 40.0 deg, r_0 = 5.0 m
+  grid : 1534 x 288, baseline K_COARSE = 8, N_CAND = 200
+  cell : -20 dB, N_MC = 100, budgets tested: 50 and 200
+  seed : 20260901 (RandStream mt19937ar, separate from the combiner)
+  mainlobes: omega 2.454369e-02, kappa 1.932545e-04
+
+--- Harness assertion [BLOCKING] ---------------------------------
+  gamma(-20 dB) = 0.1831409   (expect 0.1831409, rel 2.59e-07)
+  D-09 spike-separation heuristic sqrt(N_RF/N_snap) = 0.5000
+  population whitened eigenvalue ratio 1 + gamma    = 1.1831
+  NOTE: gamma is BELOW the heuristic. Degradation at this cell is
+  the operational threshold (spec v2 Sec. 12.3), not a defect.
+  harness: PASS
+
+--- Data generation ----------------------------------------------
+  stack 16 x 64 x 100 generated in 0.73 s
+  noise power rel err : mean +4.537e-04, max abs 1.323e-02 (conv. 9.4 item 3)
+  unit-norm max err   : 4.441e-16
+  sample eigengap ratio ev1/ev2: median 1.1318, min 1.1093, max 1.1523
+  (population value 1.1831 -- the sample median sitting just below it
+   is the expected finite-N_snap behaviour at c = 0.25, not a fault)
+
+=====================================================================
+  STAGE A -- BUDGET EXPERIMENT (K_COARSE = 8, N_CAND = 200)
+=====================================================================
+Capture is a stage-1/2 property and is INDEPENDENT of maxit. Stage A
+says nothing about detection; Stage B does that.
+
+--- Processor: matched ---------------------------------------
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 6 workers.
+  [A] K_COARSE  8, N_CAND  200, maxit  50  (100 trials, 19.7 s, 0.197 s/trial)
+    capture 0.5100   RANK p50 25.0, p95 159.0, p99 182.9, max 183  (of N_CAND 200)
+    n_iter  min 50, median 50.0, p95 50.0, max 50   (budget 50)
+    stop_reason:  CONVERGED 0, MAXIT 100, STALL 0
+    verdicts:  MAXIT = 100
+    cert_pass 0.0200, nonstationary 100, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.0518e-06, p95 1.4422e-05   g_inf median 1.8550e-03
+    step_ml median 5.7752e-04, p95 2.7052e-03   gross rate 0.4100
+    cond(H_s) min 2.519, max 6.33
+  [A] K_COARSE  8, N_CAND  200, maxit 200  (100 trials, 16.4 s, 0.164 s/trial)
+    capture 0.5100   RANK p50 25.0, p95 159.0, p99 182.9, max 183  (of N_CAND 200)
+    n_iter  min 96, median 189.0, p95 200.0, max 200   (budget 200)
+    stop_reason:  CONVERGED 56, MAXIT 44, STALL 0
+    verdicts:  MAXIT = 44  OK = 56
+    cert_pass 0.9000, nonstationary 44, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.9864e-12, p95 5.3159e-09   g_inf median 3.4240e-06
+    step_ml median 1.1055e-06, p95 5.1994e-05   gross rate 0.4100
+    cond(H_s) min 2.518, max 6.33
+  PAIRED terminal displacement, maxit 50 -> 200, in mainlobes
+    omega : median 4.6238e-03, p95 3.6876e-02, max 2.0076e-01
+    kappa : median 9.1085e-03, p95 9.9857e-02, max 5.7131e-01
+    trials moving more than 0.5 mainlobe: 1 of 100
+
+--- Processor: mismatched ---------------------------------------
+  alpha_model = 1: all subcarriers share ONE manifold, so the
+  stage-1 build collapses. Capture is scored against the TRUE
+  eta; Ledger C-10/C-11 put the pseudo-true displacement at the
+  7.62e-05 dB level for this symmetric K_s = 64 allocation, so
+  truth and pseudo-true coincide for the purpose of capture.
+  [A] K_COARSE  8, N_CAND  200, maxit  50  (100 trials, 11.0 s, 0.110 s/trial)
+    capture 0.3100   RANK p50 74.0, p95 192.9, p99 194.0, max 194  (of N_CAND 200)
+    n_iter  min 50, median 50.0, p95 50.0, max 50   (budget 50)
+    stop_reason:  CONVERGED 0, MAXIT 100, STALL 0
+    verdicts:  MAXIT = 100
+    cert_pass 0.0000, nonstationary 100, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 3.2104e-06, p95 2.7263e-05   g_inf median 2.8672e-03
+    step_ml median 8.9912e-04, p95 3.1624e-03   gross rate 0.7300
+    cond(H_s) min 1.396, max 9.238
+  [A] K_COARSE  8, N_CAND  200, maxit 200  (100 trials, 18.7 s, 0.187 s/trial)
+    capture 0.3100   RANK p50 74.0, p95 192.9, p99 194.0, max 194  (of N_CAND 200)
+    n_iter  min 103, median 200.0, p95 200.0, max 200   (budget 200)
+    stop_reason:  CONVERGED 27, MAXIT 73, STALL 0
+    verdicts:  MAXIT = 73  OK = 27
+    cert_pass 0.6600, nonstationary 73, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.0514e-10, p95 1.8173e-07   g_inf median 1.4148e-05
+    step_ml median 5.9971e-06, p95 2.5896e-04   gross rate 0.7400
+    cond(H_s) min 1.396, max 9.238
+  PAIRED terminal displacement, maxit 50 -> 200, in mainlobes
+    omega : median 1.2809e-02, p95 8.1134e-02, max 1.5210e-01
+    kappa : median 2.1794e-02, p95 1.4040e-01, max 2.3748e-01
+    trials moving more than 0.5 mainlobe: 0 of 100
+
+--- OPEN-3 decision ----------------------------------------------
+  MAXIT terminations at maxit =  50 : 200 of 200
+  MAXIT terminations at maxit = 200 : 117 of 200
+  BRANCH: MAXIT SURVIVES the raised budget. maxit = 200 is adopted
+  for the sweep, but the budget is NOT the binding constraint and
+  raising it further is not indicated. Sol trigger (d) fires below.
+  -> maxit for the sweep: 200
+
+=====================================================================
+  STAGE B -- DETECTION LADDER (matched, maxit = 200)
+=====================================================================
+Ordered by COST, not by spec sequence: N_CAND is a stage-2 parameter
+and does not touch the dominant stage-1 build; K_COARSE multiplies
+stage 1 directly. v1 had this order reversed.
+
+  [B] K_COARSE  8, N_CAND  200, maxit 200  (100 trials, 17.6 s, 0.176 s/trial)
+    capture 0.5100   RANK p50 25.0, p95 159.0, p99 182.9, max 183  (of N_CAND 200)
+    n_iter  min 96, median 189.0, p95 200.0, max 200   (budget 200)
+    stop_reason:  CONVERGED 56, MAXIT 44, STALL 0
+    verdicts:  MAXIT = 44  OK = 56
+    cert_pass 0.9000, nonstationary 44, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.9864e-12, p95 5.3159e-09   g_inf median 3.4240e-06
+    step_ml median 1.1055e-06, p95 5.1994e-05   gross rate 0.4100
+    cond(H_s) min 2.518, max 6.33
+    below 0.99 -> next rung (DIAGNOSTIC, not yet adopted)
+
+  [B] K_COARSE  8, N_CAND 1000, maxit 200  (100 trials, 27.1 s, 0.271 s/trial)
+    capture 0.6700   RANK p50 54.0, p95 630.1, p99 891.6, max 895  (of N_CAND 1000)
+    n_iter  min 88, median 176.5, p95 200.0, max 200   (budget 200)
+    stop_reason:  CONVERGED 58, MAXIT 42, STALL 0
+    verdicts:  MAXIT = 42  OK = 58
+    cert_pass 0.9300, nonstationary 42, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.9572e-12, p95 3.2370e-09   g_inf median 3.4240e-06
+    step_ml median 1.1484e-06, p95 4.0293e-05   gross rate 0.2600
+    cond(H_s) min 2.81, max 5.463
+    below 0.99 -> next rung (DIAGNOSTIC, not yet adopted)
+
+  [B] K_COARSE 16, N_CAND 1000, maxit 200  (100 trials, 30.7 s, 0.307 s/trial)
+    capture 0.8800   RANK p50 7.5, p95 492.0, p99 889.1, max 902  (of N_CAND 1000)
+    n_iter  min 74, median 149.0, p95 200.0, max 200   (budget 200)
+    stop_reason:  CONVERGED 77, MAXIT 23, STALL 0
+    verdicts:  MAXIT = 23  OK = 77
+    cert_pass 0.9700, nonstationary 23, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.8894e-12, p95 3.4237e-10   g_inf median 3.1183e-06
+    step_ml median 1.0837e-06, p95 8.9808e-06   gross rate 0.0900
+    cond(H_s) min 2.699, max 5.636
+    below 0.99 -> next rung (DIAGNOSTIC, not yet adopted)
+
+  [B] K_COARSE 24, N_CAND 1000, maxit 200  (100 trials, 33.5 s, 0.335 s/trial)
+    capture 0.9100   RANK p50 2.0, p95 114.5, p99 193.4, max 220  (of N_CAND 1000)
+    n_iter  min 74, median 148.5, p95 200.0, max 200   (budget 200)
+    stop_reason:  CONVERGED 77, MAXIT 23, STALL 0
+    verdicts:  MAXIT = 23  OK = 77
+    cert_pass 0.9700, nonstationary 23, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.8992e-12, p95 1.3185e-10   g_inf median 3.1529e-06
+    step_ml median 9.0048e-07, p95 6.7320e-06   gross rate 0.0900
+    cond(H_s) min 2.679, max 6.155
+    below 0.99 at the top of the ladder.
+
+--- D3 decision --------------------------------------------------
+  K_COARSE =  8, N_CAND =  200 : capture 0.5100
+  K_COARSE =  8, N_CAND = 1000 : capture 0.6700
+  K_COARSE = 16, N_CAND = 1000 : capture 0.8800
+  K_COARSE = 24, N_CAND = 1000 : capture 0.9100
+  BRANCH: capture short at every rung. BASELINE RETAINED
+  (K_COARSE = 8, N_CAND = 200) and -20 dB is recorded as the
+  MEASURED operational threshold, spec v2 Sec. 12.3. The
+  configuration is NOT tuned to chase a point that spec v2 Secs. 4
+  and 5 predict is below threshold by design.
+  -> K_COARSE 8, N_CAND 200
+
+=====================================================================
+  STAGE C -- MISMATCHED CONFIRMATION (K_COARSE 8, N_CAND 200, maxit 200)
+=====================================================================
+  [C] K_COARSE  8, N_CAND  200, maxit 200  (100 trials, 15.6 s, 0.156 s/trial)
+    capture 0.3100   RANK p50 74.0, p95 192.9, p99 194.0, max 194  (of N_CAND 200)
+    n_iter  min 103, median 200.0, p95 200.0, max 200   (budget 200)
+    stop_reason:  CONVERGED 27, MAXIT 73, STALL 0
+    verdicts:  MAXIT = 73  OK = 27
+    cert_pass 0.6600, nonstationary 73, BOUNDARY 0, ILLCOND 0.0000
+    lambda2 median 1.0514e-10, p95 1.8173e-07   g_inf median 1.4148e-05
+    step_ml median 5.9971e-06, p95 2.5896e-04   gross rate 0.7400
+    cond(H_s) min 1.396, max 9.238
+
+=====================================================================
+  SECOND-OPINION (Sol) TRIGGERS -- BOUNDARY excluded by construction
+=====================================================================
+  (a) STALL+ILLCOND fraction > 0.05 in any run : no (worst 0.0000)
+  (b) capture < 0.99 after the full ladder     : YES (best 0.9100)
+  (c) mismatched capture > 0.10 below matched  : YES
+  (d) MAXIT survives maxit = 200                : YES
+
+  TRIGGERED. CONSULT SOL BEFORE CHANGING ANYTHING. The CG-1 record
+  holds an unresolved disagreement about the low-SNR failure
+  mechanism (the fragmented-basin argument, disputed in spec v2
+  Sec. 5.1), and a -20 dB breakdown is the measurement that bears
+  on it. Adjudicate adversarially rather than absorbing it.
+
+CSV written: ctA2_pf1_v2_trials.csv, ctA2_pf1_v2_summary.csv
+Total runtime 191.7 s.
+=====================================================================

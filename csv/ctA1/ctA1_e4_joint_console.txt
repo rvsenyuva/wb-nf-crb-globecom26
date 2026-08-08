@@ -1,0 +1,39 @@
+=====================================================================
+  CT-A1 E4 ADDENDUM -- JOINT ERROR-COVARIANCE CONSISTENCY
+=====================================================================
+
+Bound
+  sigma_omega            1.091125e-05
+  sigma_kappa            1.915020e-07
+  rho_CRB(omega,kappa)   +0.006883
+  sqrt(V_r) via Vr_full  1.378920e-03 m
+  sqrt(V_r) via g'C2g    1.378920e-03 m   (rel diff 4.455e-16)
+  range variance share:  omega 0.00218, kappa 0.99718
+
+Sample, 200 trials, second moments about the TRUTH
+  S11/C11                1.138878   (+0.5648 dB)
+  S22/C22                0.861863   (-0.6456 dB)
+  rho_sample             -0.025388
+  rotation, in SE units  -0.455  (|z| < 2 means sampling noise)
+
+Range map linearity
+  RMS |r_err - g'e| / sqrt(V_r)  = 3.678e-04
+  gap_r from measured r          = -0.6569 dB
+  gap_r from the linear map      = -0.6572 dB
+
+Joint consistency
+  mean e'C^-1 e          2.001182   (expectation exactly 2)
+  joint gap              +0.0026 dB   95% CI [-0.582, +0.536]
+  bias, in sigma units:  omega -0.0773, kappa -0.0781, r +0.0818
+  bias t-statistics:     omega -1.025, kappa -1.191, r +1.250
+
+READING. The joint statistic is the invariant one. The marginal
+gaps are complementary because the sample ellipse is rotated by a
+statistically insignificant amount, and the range inherits the
+kappa axis because that axis carries 0.997 of the range variance.
+This does NOT license a claim of attainment, efficiency or
+tightness (R3-1). The permitted claim is unchanged: the bound has
+the correct scale and SNR dependence and is not vacuous.
+
+Written: ctA1_e4a_joint.csv
+=====================================================================

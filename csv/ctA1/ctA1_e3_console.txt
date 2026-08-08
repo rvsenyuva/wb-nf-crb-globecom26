@@ -1,0 +1,199 @@
+=====================================================================
+  CT-A1 BLOCK E3 -- NOISE-FREE VALIDATION (G-E1 .. G-E8)
+=====================================================================
+
+--- G-E4: conventions, signs, grid -------------------------------
+  Section 2 and 9.4 assertions: PASS
+  sqrt(V_r) at K_s=64      = 1.378920e-03 m   (P-CALC ref 1.379627e-03)
+  F-A1 cross-check         = -0.00445 dB  (must be within 0.01)
+  sigma_omega = 1.091125e-05   sigma_kappa = 1.915020e-07  (P-CALC refs
+                                                1.092156e-05, 1.916140e-07)
+  G-E4: PASS
+
+--- G-E8: Slepian-Bangs FIM validation [BLOCKING] ----------------
+  Phi(eta) = N_snap sum_k [ logdet R_k(eta) + tr(R_k(eta)^-1 R0_k) ]
+  differenced in SCALED coordinates x, eta = eta_0 + Dp*x, so the
+  finite-difference Hessian is directly comparable to Dp' J Dp.
+
+           t    rel Frobenius    trace ratio   ||grad psi||
+     1.0e-02       8.5138e-01     0.14875312      7.645e-05
+     3.0e-03       1.6705e-01     0.83298094      1.595e-05
+     1.0e-03       1.8693e-02     0.98131003      6.492e-07
+     3.0e-04       1.6723e-03     0.99832794      3.632e-08
+     1.0e-04       1.8570e-04     0.99981433      3.808e-09
+     3.0e-05       1.6711e-05     0.99998329      3.404e-10
+     1.0e-05       1.8568e-06     0.99999814      3.780e-11
+     3.0e-06       1.6710e-07     0.99999983      3.402e-12
+     1.0e-06       1.7620e-08     0.99999998      3.778e-13
+     3.0e-07       7.1887e-09     1.00000000      3.394e-14
+     1.0e-07       4.4615e-08     1.00000000      7.550e-15
+
+  fitted exponent of relF vs t on the falling branch = 1.8974
+  (2.0 = pure truncation; a flat branch would mean the FIM
+   itself is wrong, since a structural error is t-independent)
+  best Richardson-extrapolated rel Frobenius = 1.0199e-11 (pair t = 3e-05/1e-05)
+
+  best rel Frobenius = 7.1887e-09 at t = 3.0e-07   (gate: < 1e-6)
+  uniform scale factor at that t = 1.00000000 = +0.0000 dB
+  [a real-vs-complex Slepian-Bangs error would read exactly
+   0.50000000 or 2.00000000 here, i.e. -3.0103 or +3.0103 dB]
+  G-E8: PASS
+
+--- G-E7: geometric coefficient extraction -----------------------
+  Exact spherical wave vs the second-order model coefficients.
+  Raw phases are NOT compared: the model truncates at second order
+  by design and the third-order term is 1.183 rad at r = 5 m.
+  r_m - r is evaluated in the CANCELLATION-FREE form
+    (-2 r m d cos th + (m d)^2) / (r_m + r),
+  algebraically identical to the direct subtraction but without
+  differencing two numbers of order r. At r = 100 m the direct
+  form loses six digits before the second difference begins.
+
+  worst-case relative error over all configurations, per step:
+    h [elem]        first order       second order
+       1e+00          1.076e-05          2.229e-05
+       5e-01          3.065e-06          6.349e-06
+       3e-01          8.729e-07          1.808e-06
+       2e-01          2.486e-07          5.150e-07
+       8e-02          7.081e-08          1.467e-07
+       4e-02          2.017e-08          4.177e-08
+       2e-02          5.743e-09          1.191e-08
+       1e-02          1.636e-09          3.412e-09
+       7e-03          4.659e-10          3.876e-09
+       4e-03          1.327e-10          3.897e-09
+       2e-03          3.779e-11          4.742e-09
+       1e-03          1.076e-11          1.254e-08
+
+  best over the ladder, per configuration then worst over all:
+  max relative error, first-order coefficient  = 1.076e-11
+  max relative error, second-order coefficient = 1.576e-10
+  worst second-order configuration: theta=25 deg, r=2 m, k=1
+  [a genuine convention error -- wrong sign, misplaced alpha,
+   degrees for radians -- is O(1) or larger and h-INDEPENDENT.
+   A V-shaped column above is numerical differentiation.]
+  G-E7: PASS
+
+--- G-E2: analytic (g,H) vs central differences -------------------
+  The analytic GRADIENT is exact everywhere. The analytic HESSIAN
+  is the GAUSS-NEWTON Hessian, which equals the exact Hessian of
+  Chat only where the residual vanishes (spec 6.4). Comparing GN
+  against a central-difference exact Hessian AWAY from the minimum
+  tests an identity that does not hold. The two are therefore
+  checked at different points: g at displaced points where it is
+  nonzero, H at the truth where the GN identity is exact.
+
+  offset 0.10 ml: rel err g = 2.461e-09 | GN-vs-exact H gap = 5.465e-02, residual Chat = 4.172e-02
+  offset 0.30 ml: rel err g = 2.316e-09 | GN-vs-exact H gap = 5.197e-01, residual Chat = 3.283e-01
+  GN gap ratio over a 3x offset = 9.51, residual ratio = 7.87.
+  The gap tracks the residual, which is exactly the term Gauss-
+  Newton drops. It is not an error in the analytic Hessian.
+
+  at the truth:  H vs central differences   = 8.853e-09
+                 H vs Stage D loc_hessian  = 4.003e-16
+  G-E2: PASS
+
+--- G-E2b: norm-variation omission, formula and direction ---------
+  NOTE. The spec 10 wording ("terminal displacement between
+  projected and unprojected variants") is DEGENERATE under the E3
+  construction: the omission term carries a factor chat_k, which is
+  exactly zero at a noise-free solution, so both variants converge
+  to the same point and the displacement is not defined. The test
+  is therefore run in two parts.
+
+  (i) formula test at displaced points, noise-free:
+      offset 0.10 ml: ||(g_naive - g_tan) - (+pred)||/||pred|| = 7.997e-15
+      offset 0.30 ml: ||(g_naive - g_tan) - (+pred)||/||pred|| = 3.337e-17
+      => spec 6.3's PRINTED formula sign (+) is CONFIRMED.
+
+  (ii) terminal displacement, one 10 dB realisation per truth:
+      default tol_dec = 2e-12 : cos_pred median +0.9999  min +0.6991
+      tight   tol_dec = 1e-16 : cos_pred median +1.0000  min +0.6926
+      mechanism diagnostics: rho = cancellation index,
+      p_ref = -J_N^-1 delta_s with J_N differenced numerically
+      truth                 rho     cos(p) cos(p_ref)  ratio_ref
+      sweep r=5          0.0525     1.0000     1.0000     1.0000
+      sweep r=12         0.4524     0.9999     0.9999     0.9340
+      sweep r=20         0.1259     1.0000     1.0000     1.0000
+      sweep r=30         0.0391     1.0000     1.0000     0.7206
+      sweep r=50         0.1497     1.0000     1.0000     0.9374
+      sweep r=75         0.2341     0.9964     0.9964     0.8716
+      sweep r=100        0.2574     0.9998     0.9998     1.0087
+      offgrid 0.137      0.0323     1.0000     1.0000     1.0000
+      offgrid 0.371      0.1031     0.6926     0.6923     0.4743
+      offgrid 0.499      0.0816     1.0000     1.0000     1.0002
+      offgrid 0.618      0.0370     1.0000     1.0000     1.0000
+      offgrid 0.883      0.0959     1.0000     1.0000     1.0001
+      angle 40 deg       0.0602     1.0000     1.0000     1.0002
+      angle 60 deg       0.2779     1.0000     1.0000     0.9999
+      rho: median 0.1497   min 0.0323 (offgrid 0.137)
+      cos(p_ref): median +1.0000   min +0.6923
+      |displacement| in mainlobes: median 6.207e-05   max 4.541e-04
+      signed cosine with grad sum_k ||b_k||^2: median -0.8074, range [-0.9984, -0.1981]
+      magnitude ratio vs prediction: median 0.9992 (default), 0.9996 (tight)
+
+      Gate A  identity          : 7.997e-15  (< 1e-6)          PASS
+      Gate B  work delta_s'd_s  : max -1.587e-10  (<= 0)      PASS
+      Gate C  |d_s - p_s|        : max 1.869e-05 vs tau 1.460e-04  PASS
+      READING: displacement is toward DECREASING residual-
+      weighted projected log-energy. Spec 6.3's printed (+)
+      identity stands; its prose direction ("toward higher")
+      and G-E2b's "Aligns with" wording are both superseded.
+  G-E2b: PASS
+
+--- G-E1 / G-E6: accuracy and terminal certificate ----------------
+  truth            family       d_om/sig     d_ka/sig       |dr/r|  iters   vrd  cert  capt
+  sweep r=1        sweep      -1.846e-05    1.739e-04    9.085e-09      2    OK     1     1
+  sweep r=2        sweep       9.312e-06   -8.885e-06    7.985e-10      2    OK     1     1
+  sweep r=3        sweep       8.643e-05   -2.014e-04    2.976e-08      2    OK     1     1
+  sweep r=5        sweep      -1.918e-06   -2.114e-06    6.070e-10      2    OK     1     1
+  sweep r=8        sweep       1.397e-04   -3.927e-05    1.438e-08      2    OK     1     1
+  sweep r=12       sweep       6.339e-05    1.177e-05    9.017e-09      2    OK     1     1
+  sweep r=20       sweep      -2.391e-05   -5.602e-05    6.204e-08      2    OK     1     1
+  sweep r=30       sweep      -4.444e-07   -3.540e-07    5.614e-10      2    OK     1     1
+  sweep r=50       sweep      -9.968e-06   -3.446e-07    1.007e-09      2    OK     1     1
+  sweep r=75       sweep      -1.439e-05    1.735e-06    6.280e-09      2    OK     1     1
+  sweep r=100      sweep      -1.521e-06    3.258e-07    1.592e-09      2    OK     1     1
+  offgrid 0.137    offgrid    -9.301e-09   -3.786e-09    1.159e-12      2    OK     1     1
+  offgrid 0.371    offgrid    -2.934e-06   -1.846e-06    5.394e-10      2    OK     1     1
+  offgrid 0.499    offgrid    -1.323e-05   -1.157e-05    3.297e-09      2    OK     1     1
+  offgrid 0.618    offgrid    -8.424e-07   -1.144e-06    3.185e-10      2    OK     1     1
+  offgrid 0.883    offgrid     8.149e-11    9.805e-11    2.676e-14      2    OK     1     1
+  angle 25 deg     angle       8.765e-07    8.236e-07    5.248e-10      2    OK     1     1
+  angle 40 deg     angle      -1.918e-06   -2.114e-06    6.070e-10      2    OK     1     1
+  angle 60 deg     angle      -1.108e-04   -1.415e-04    2.434e-08      2    OK     1     1
+
+  worst over families (a),(b): |d_om| = 1.397e-04 sigma, |d_ka| = 2.014e-04 sigma, |dr/r| = 6.204e-08
+  capture: 19/19   max RANK 1   iterations: min 2 max 2
+  G-E1: PASS     G-E6: PASS
+
+--- G-E3: deep grid-zoom reference --------------------------------
+  10 levels, 11x11 spanning +/-1 current cell, cell/5 per level.
+  estimator vs zoom reference: max |d_om| = 1.313e-04 sigma, max |d_ka| = 2.076e-04 sigma
+  G-E3: PASS
+
+--- G-E5: angle spot-check ----------------------------------------
+  NON-LOAD-BEARING. Tests for angle-dependent sign errors only.
+  Carries NO licence to run Monte Carlo or claim anything at
+  25 or 60 deg. S0-C ran no angle sweep.
+  angle 25 deg     d_om = +8.765e-07 sigma   d_ka = +8.236e-07 sigma   |dr/r| = 5.248e-10
+  angle 40 deg     d_om = -1.918e-06 sigma   d_ka = -2.114e-06 sigma   |dr/r| = 6.070e-10
+  angle 60 deg     d_om = -1.108e-04 sigma   d_ka = -1.415e-04 sigma   |dr/r| = 2.434e-08
+  G-E5: PASS
+
+=====================================================================
+  G-E1   PASS
+  G-E2   PASS
+  G-E2b  PASS
+  G-E3   PASS
+  G-E4   PASS
+  G-E5   PASS
+  G-E6   PASS
+  G-E7   PASS
+  G-E8   PASS
+-----------------------------------------------------------------
+  E3 PASSES. G-E8 cleared: E4 may generate RMSE-versus-CRB
+  numbers. Proceed to E4 (spec v2 Section 11).
+=====================================================================
+
+  -> ctA1_e3_truths.csv, ctA1_e3_gates.csv, ctA1_e3_ge8_ladder.csv
+  Total elapsed: 16.8 s

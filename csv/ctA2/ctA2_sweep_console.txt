@@ -1,0 +1,332 @@
+=====================================================================
+  CT-A2 -- PRODUCTION MONTE CARLO SWEEP
+=====================================================================
+
+Configuration
+  M = 256, N_RF = 16, K_s = 64, N_snap = 64, B = 400 MHz
+  truth: theta_0 = 40.0 deg, r_0 = 5.0 m
+  grid : 1534 x 288, K_COARSE = 8, N_CAND = 200, maxit = 400
+  SNR  : -20 -17.5 -15 -10 -5 0 5 10 dB (FROZEN, 8 points)
+  N_MC : ladder 600 -> 1000 -> 1400 on a 0.5 dB joint-gap half-width
+
+--- Harness regression [BLOCKING] --------------------------------
+  sigma_omega  1.091125e-05  (E3 1.091125e-05, rel 3.82e-07)
+  sigma_kappa  1.915020e-07  (E3 1.915020e-07, rel 7.63e-08)
+  sqrt(V_r)    1.378920e-03  (E3 1.378920e-03, rel 9.26e-09)
+  sigma_theta  3.095848e-04 deg
+  F-A1         -0.00445 dB (must be within 0.01)
+  gamma(+10)   183.1409 (expect 183.1409)
+  harness: PASS
+
+=================================================================
+  SNR = -20.0 dB   (point 1 of 8)
+=================================================================
+  gamma 0.1831   sqrt(CRB_r) 1.097650e-01 m   sigma_theta 2.436172e-02 deg
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 6 workers.
+  [matched] +600 trials in 97.6 s (0.163 s/trial), total 600
+  [mismatched] +600 trials in 99.0 s (0.165 s/trial), total 600
+  joint-gap 95% half-width: matched 0.7465 dB, mismatched 0.5518 dB   -> above 0.5 dB, escalating to 1000
+  [matched] +400 trials in 54.6 s (0.137 s/trial), total 1000
+  [mismatched] +400 trials in 65.2 s (0.163 s/trial), total 1000
+  joint-gap 95% half-width: matched 0.5999 dB, mismatched 0.4308 dB   -> above 0.5 dB, escalating to 1400
+  [matched] +400 trials in 53.9 s (0.135 s/trial), total 1400
+  [mismatched] +400 trials in 67.7 s (0.169 s/trial), total 1400
+  joint-gap 95% half-width: matched 0.5238 dB, mismatched 0.3753 dB   -> above 0.5 dB at the top of the ladder.
+  The achieved precision is reported as measured. Below the
+  operational transition the joint statistic is outlier-
+  dominated, so its 1/sqrt(n) calibration does not hold and
+  no achievable N_MC would reach the target. This is a
+  property of the regime, not a defect.
+  --- matched (N_MC = 1400) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      1.733749e+00   8.586235e-04 2019.2191    +66.104   [+65.573, +66.623]
+    kappa      2.199034e-03   1.523122e-05  144.3768    +43.190   [+42.727, +43.614]
+    theta      3.688052e+01   2.436172e-02 1513.8717    +63.602   [+63.049, +64.131]
+    r [m]      2.389832e+01   1.097650e-01  217.7227    +46.758   [+42.161, +49.586]
+    joint  mean e'C^-1 e = 4110565.125761 (expect 2), gap +63.1287 dB, CI [+62.600, +63.648], half-width 0.5238 FAIL
+    capture 0.4643  RANK p50 15.5, p99 195.0, max 199   [open marker: YES]
+    stop_reason CONVERGED 1328, MAXIT 65, STALL 7   nonstationary 0.0514
+    verdicts OK 1328, MAXIT 60, BOUNDARY 12, STALL 0, ILLCOND 0
+    cert_pass 0.9800, boundary 0.0086, illcond 0.0000, GROSS 0.4400
+    n_iter med 180.0, p95 396.5, max 400   cond(H_s) max 11.21
+  --- mismatched (N_MC = 1400) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      2.270227e+00   8.586235e-04 2644.0309    +68.445   [+68.053, +68.807]
+    kappa      2.856011e-03   1.523122e-05  187.5104    +45.461   [+45.124, +45.767]
+    theta      4.781995e+01   2.436172e-02 1962.9131    +65.858   [+65.461, +66.233]
+    r [m]      2.909636e+01   1.097650e-01  265.0787    +48.467   [+44.892, +50.900]
+    joint  mean e'C^-1 e = 7046885.163314 (expect 2), gap +65.4697 dB, CI [+65.080, +65.831], half-width 0.3753 PASS
+    capture 0.2886  RANK p50 38.5, p99 196.0, max 198   [open marker: YES]
+    stop_reason CONVERGED 1144, MAXIT 245, STALL 11   nonstationary 0.1829
+    verdicts OK 1144, MAXIT 235, BOUNDARY 21, STALL 0, ILLCOND 0
+    cert_pass 0.9336, boundary 0.0150, illcond 0.0000, GROSS 0.7186
+    n_iter med 255.0, p95 400.0, max 400   cond(H_s) max 12.14
+  point complete in 446.4 s
+
+=================================================================
+  SNR = -17.5 dB   (point 2 of 8)
+=================================================================
+  gamma 0.3257   sqrt(CRB_r) 6.544420e-02 m   sigma_theta 1.454210e-02 deg
+  [matched] +600 trials in 62.9 s (0.105 s/trial), total 600
+  [mismatched] +600 trials in 94.2 s (0.157 s/trial), total 600
+  joint-gap 95% half-width: matched 3.5178 dB, mismatched 1.5738 dB   -> above 0.5 dB, escalating to 1000
+  [matched] +400 trials in 44.2 s (0.110 s/trial), total 1000
+  [mismatched] +400 trials in 63.7 s (0.159 s/trial), total 1000
+  joint-gap 95% half-width: matched 2.3891 dB, mismatched 1.2013 dB   -> above 0.5 dB, escalating to 1400
+  [matched] +400 trials in 42.3 s (0.106 s/trial), total 1400
+  [mismatched] +400 trials in 63.2 s (0.158 s/trial), total 1400
+  joint-gap 95% half-width: matched 2.2246 dB, mismatched 1.0171 dB   -> above 0.5 dB at the top of the ladder.
+  The achieved precision is reported as measured. Below the
+  operational transition the joint statistic is outlier-
+  dominated, so its 1/sqrt(n) calibration does not hold and
+  no achievable N_MC would reach the target. This is a
+  property of the regime, not a defect.
+  --- matched (N_MC = 1400) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      4.503375e-01   5.125331e-04  878.6506    +58.876   [+56.207, +60.675]
+    kappa      6.579520e-04   9.081937e-06   72.4462    +37.200   [+35.059, +38.861]
+    theta      9.433927e+00   1.454210e-02  648.7321    +56.241   [+53.599, +58.036]
+    r [m]      4.233548e+00   6.544420e-02   64.6894    +36.217   [+23.989, +40.490]
+    joint  mean e'C^-1 e = 779609.306544 (expect 2), gap +55.9085 dB, CI [+53.254, +57.703], half-width 2.2246 FAIL
+    capture 0.8921  RANK p50 1.0, p99 134.0, max 198   [open marker: YES]
+    stop_reason CONVERGED 1396, MAXIT 3, STALL 1   nonstationary 0.0029
+    verdicts OK 1396, MAXIT 3, BOUNDARY 1, STALL 0, ILLCOND 0
+    cert_pass 0.9986, boundary 0.0007, illcond 0.0000, GROSS 0.0407
+    n_iter med 69.0, p95 112.0, max 400   cond(H_s) max 6.491
+  --- mismatched (N_MC = 1400) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      9.804866e-01   5.125331e-04 1913.0212    +65.634   [+64.571, +66.610]
+    kappa      1.294680e-03   9.081937e-06  142.5555    +43.080   [+42.165, +43.900]
+    theta      2.077478e+01   1.454210e-02 1428.5953    +63.098   [+62.045, +64.082]
+    r [m]      8.444438e+00   6.544420e-02  129.0327    +42.214   [+29.972, +46.631]
+    joint  mean e'C^-1 e = 3689973.193034 (expect 2), gap +62.6599 dB, CI [+61.598, +63.633], half-width 1.0171 FAIL
+    capture 0.6829  RANK p50 4.0, p99 184.9, max 198   [open marker: YES]
+    stop_reason CONVERGED 1358, MAXIT 40, STALL 2   nonstationary 0.0300
+    verdicts OK 1358, MAXIT 40, BOUNDARY 2, STALL 0, ILLCOND 0
+    cert_pass 0.9907, boundary 0.0014, illcond 0.0000, GROSS 0.1729
+    n_iter med 155.0, p95 340.0, max 400   cond(H_s) max 9.539
+  point complete in 378.9 s
+
+=================================================================
+  SNR = -15.0 dB   (point 3 of 8)
+=================================================================
+  gamma 0.5791   sqrt(CRB_r) 4.024042e-02 m   sigma_theta 8.955904e-03 deg
+  [matched] +600 trials in 48.0 s (0.080 s/trial), total 600
+  [mismatched] +600 trials in 61.4 s (0.102 s/trial), total 600
+  joint-gap 95% half-width: matched 0.3589 dB, mismatched 3.4352 dB   -> above 0.5 dB, escalating to 1000
+  [matched] +400 trials in 32.3 s (0.081 s/trial), total 1000
+  [mismatched] +400 trials in 41.2 s (0.103 s/trial), total 1000
+  joint-gap 95% half-width: matched 0.2866 dB, mismatched 2.8521 dB   -> above 0.5 dB, escalating to 1400
+  [matched] +400 trials in 32.4 s (0.081 s/trial), total 1400
+  [mismatched] +400 trials in 40.8 s (0.102 s/trial), total 1400
+  joint-gap 95% half-width: matched 0.2463 dB, mismatched 3.5724 dB   -> above 0.5 dB at the top of the ladder.
+  The achieved precision is reported as measured. Below the
+  operational transition the joint statistic is outlier-
+  dominated, so its 1/sqrt(n) calibration does not hold and
+  no achievable N_MC would reach the target. This is a
+  property of the regime, not a defect.
+  --- matched (N_MC = 1400) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      4.361398e-04   3.156488e-04    1.3817     +2.808   [+2.469, +3.148]
+    kappa      7.306193e-06   5.584953e-06    1.3082     +2.333   [+2.002, +2.669]
+    theta      1.237457e-02   8.955904e-03    1.3817     +2.808   [+2.469, +3.148]
+    r [m]      5.267633e-02   4.024042e-02    1.3090     +2.339   [+2.001, +2.667]
+    joint  mean e'C^-1 e = 3.621453 (expect 2), gap +2.5785 dB, CI [+2.327, +2.819], half-width 0.2463 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 2   [open marker: no]
+    stop_reason CONVERGED 1400, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 1400, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 29.0, p95 34.5, max 42   cond(H_s) max 5.318
+  --- mismatched (N_MC = 1400) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      5.999667e-03   3.156488e-04   19.0074    +25.578   [+21.663, +28.319]
+    kappa      4.420112e-05   5.584953e-06    7.9143    +17.968   [+11.510, +21.754]
+    theta      1.668045e-01   8.955904e-03   18.6251    +25.402   [+21.568, +28.105]
+    r [m]      1.583010e-01   4.024042e-02    3.9339    +11.896   [+8.990, +14.155]
+    joint  mean e'C^-1 e = 429.449739 (expect 2), gap +23.3188 dB, CI [+19.080, +26.225], half-width 3.5724 FAIL
+    capture 0.9671  RANK p50 1.0, p99 7.0, max 88   [open marker: YES]
+    stop_reason CONVERGED 1400, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 1400, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0064
+    n_iter med 69.0, p95 101.0, max 188   cond(H_s) max 9.15
+  point complete in 264.3 s
+
+=================================================================
+  SNR = -10.0 dB   (point 4 of 8)
+=================================================================
+  gamma 1.8314   sqrt(CRB_r) 1.708749e-02 m   sigma_theta 3.817410e-03 deg
+  [matched] +600 trials in 41.5 s (0.069 s/trial), total 600
+  [mismatched] +600 trials in 48.2 s (0.080 s/trial), total 600
+  joint-gap 95% half-width: matched 0.3447 dB, mismatched 0.3242 dB   -> PASS
+  --- matched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      1.525154e-04   1.345438e-04    1.1336     +1.089   [+0.587, +1.574]
+    kappa      2.559214e-06   2.372217e-06    1.0788     +0.659   [+0.177, +1.118]
+    theta      4.327300e-03   3.817410e-03    1.1336     +1.089   [+0.587, +1.574]
+    r [m]      1.845021e-02   1.708749e-02    1.0797     +0.666   [+0.184, +1.124]
+    joint  mean e'C^-1 e = 2.448351 (expect 2), gap +0.8784 dB, CI [+0.521, +1.210], half-width 0.3447 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 8.0, p95 8.0, max 9   cond(H_s) max 5.222
+  --- mismatched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      9.465579e-04   1.345438e-04    7.0353    +16.946   [+16.619, +17.291]
+    kappa      4.185871e-06   2.372217e-06    1.7645     +4.933   [+4.436, +5.398]
+    theta      2.684681e-02   3.817410e-03    7.0327    +16.942   [+16.616, +17.287]
+    r [m]      2.890568e-02   1.708749e-02    1.6916     +4.566   [+4.094, +5.029]
+    joint  mean e'C^-1 e = 52.728265 (expect 2), gap +14.2101 dB, CI [+13.892, +14.540], half-width 0.3242 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 30.0, p95 36.0, max 42   cond(H_s) max 5.861
+  point complete in 93.3 s
+
+=================================================================
+  SNR = -5.0 dB   (point 5 of 8)
+=================================================================
+  gamma 5.7914   sqrt(CRB_r) 8.375207e-03 m   sigma_theta 1.876475e-03 deg
+  [matched] +600 trials in 40.5 s (0.067 s/trial), total 600
+  [mismatched] +600 trials in 46.7 s (0.078 s/trial), total 600
+  joint-gap 95% half-width: matched 0.3224 dB, mismatched 0.2752 dB   -> PASS
+  --- matched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      6.807873e-05   6.613594e-05    1.0294     +0.251   [-0.220, +0.683]
+    kappa      1.216538e-06   1.162957e-06    1.0461     +0.391   [-0.075, +0.829]
+    theta      1.931599e-03   1.876475e-03    1.0294     +0.251   [-0.220, +0.683]
+    r [m]      8.753051e-03   8.375207e-03    1.0451     +0.383   [-0.081, +0.823]
+    joint  mean e'C^-1 e = 2.153995 (expect 2), gap +0.3221 dB, CI [+0.001, +0.646], half-width 0.3224 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 4.0, p95 5.0, max 5   cond(H_s) max 5.169
+  --- mismatched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      4.831521e-04   6.613594e-05    7.3054    +17.273   [+16.994, +17.572]
+    kappa      2.289650e-06   1.162957e-06    1.9688     +5.884   [+5.429, +6.340]
+    theta      1.370602e-02   1.876475e-03    7.3041    +17.271   [+16.992, +17.570]
+    r [m]      1.554000e-02   8.375207e-03    1.8555     +5.369   [+4.901, +5.842]
+    joint  mean e'C^-1 e = 57.367037 (expect 2), gap +14.5763 dB, CI [+14.311, +14.862], half-width 0.2752 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 25.0, p95 27.0, max 31   cond(H_s) max 5.208
+  point complete in 90.9 s
+
+=================================================================
+  SNR = +0.0 dB   (point 6 of 8)
+=================================================================
+  gamma 18.3141   sqrt(CRB_r) 4.466257e-03 m   sigma_theta 1.002050e-03 deg
+  [matched] +600 trials in 40.0 s (0.067 s/trial), total 600
+  [mismatched] +600 trials in 46.4 s (0.077 s/trial), total 600
+  joint-gap 95% half-width: matched 0.3248 dB, mismatched 0.2042 dB   -> PASS
+  --- matched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      3.628263e-05   3.531704e-05    1.0273     +0.234   [-0.250, +0.670]
+    kappa      6.326898e-07   6.202348e-07    1.0201     +0.173   [-0.291, +0.647]
+    theta      1.029446e-03   1.002050e-03    1.0273     +0.234   [-0.250, +0.670]
+    r [m]      4.550745e-03   4.466257e-03    1.0189     +0.163   [-0.301, +0.641]
+    joint  mean e'C^-1 e = 2.096420 (expect 2), gap +0.2045 dB, CI [-0.135, +0.515], half-width 0.3248 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 3.0, p95 4.0, max 4   cond(H_s) max 5.161
+  --- mismatched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      3.785577e-04   3.531704e-05   10.7188    +20.603   [+20.391, +20.810]
+    kappa      1.396153e-06   6.202348e-07    2.2510     +7.048   [+6.614, +7.457]
+    theta      1.073946e-02   1.002050e-03   10.7175    +20.602   [+20.390, +20.809]
+    r [m]      8.664492e-03   4.466257e-03    1.9400     +5.756   [+5.285, +6.217]
+    joint  mean e'C^-1 e = 120.229093 (expect 2), gap +17.7898 dB, CI [+17.585, +17.993], half-width 0.2042 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 24.0, p95 25.0, max 25   cond(H_s) max 3.874
+  point complete in 90.1 s
+
+=================================================================
+  SNR = +5.0 dB   (point 7 of 8)
+=================================================================
+  gamma 57.9143   sqrt(CRB_r) 2.466534e-03 m   sigma_theta 5.536738e-04 deg
+  [matched] +600 trials in 40.0 s (0.067 s/trial), total 600
+  [mismatched] +600 trials in 46.6 s (0.078 s/trial), total 600
+  joint-gap 95% half-width: matched 0.3566 dB, mismatched 0.1213 dB   -> PASS
+  --- matched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      2.166478e-05   1.951411e-05    1.1102     +0.908   [+0.412, +1.401]
+    kappa      3.474693e-07   3.425436e-07    1.0144     +0.124   [-0.385, +0.583]
+    theta      6.146942e-04   5.536738e-04    1.1102     +0.908   [+0.412, +1.401]
+    r [m]      2.509827e-03   2.466534e-03    1.0176     +0.151   [-0.357, +0.611]
+    joint  mean e'C^-1 e = 2.260650 (expect 2), gap +0.5320 dB, CI [+0.163, +0.876], half-width 0.3566 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 3.0, p95 3.0, max 3   cond(H_s) max 5.158
+  --- mismatched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      3.414508e-04   1.951411e-05   17.4976    +24.860   [+24.736, +24.983]
+    kappa      1.066292e-06   3.425436e-07    3.1129     +9.863   [+9.512, +10.212]
+    theta      9.686961e-03   5.536738e-04   17.4958    +24.859   [+24.735, +24.983]
+    r [m]      6.046607e-03   2.466534e-03    2.4515     +7.788   [+7.366, +8.205]
+    joint  mean e'C^-1 e = 316.533185 (expect 2), gap +21.9939 dB, CI [+21.873, +22.116], half-width 0.1213 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 24.0, p95 24.0, max 25   cond(H_s) max 3.821
+  point complete in 90.3 s
+
+=================================================================
+  SNR = +10.0 dB   (point 8 of 8)
+=================================================================
+  gamma 183.1409   sqrt(CRB_r) 1.378920e-03 m   sigma_theta 3.095848e-04 deg
+  [matched] +600 trials in 39.6 s (0.066 s/trial), total 600
+  [mismatched] +600 trials in 46.4 s (0.077 s/trial), total 600
+  joint-gap 95% half-width: matched 0.3073 dB, mismatched 0.0698 dB   -> PASS
+  --- matched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      1.082063e-05   1.091125e-05    0.9917     -0.072   [-0.536, +0.375]
+    kappa      1.949229e-07   1.915020e-07    1.0179     +0.154   [-0.307, +0.580]
+    theta      3.070139e-04   3.095848e-04    0.9917     -0.072   [-0.536, +0.375]
+    r [m]      1.402220e-03   1.378920e-03    1.0169     +0.146   [-0.316, +0.575]
+    joint  mean e'C^-1 e = 2.019778 (expect 2), gap +0.0427 dB, CI [-0.271, +0.344], half-width 0.3073 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 2.0, p95 2.0, max 3   cond(H_s) max 5.156
+  --- mismatched (N_MC = 600) ---
+    param              RMSE      sqrt(CRB)     ratio   gap [dB]          95% CI [dB]
+    omega      3.335764e-04   1.091125e-05   30.5718    +29.706   [+29.634, +29.777]
+    kappa      9.640633e-07   1.915020e-07    5.0342    +14.039   [+13.807, +14.259]
+    theta      9.463617e-03   3.095848e-04   30.5687    +29.706   [+29.633, +29.776]
+    r [m]      5.121020e-03   1.378920e-03    3.7138    +11.396   [+11.097, +11.678]
+    joint  mean e'C^-1 e = 962.012392 (expect 2), gap +26.8215 dB, CI [+26.752, +26.891], half-width 0.0698 PASS
+    capture 1.0000  RANK p50 1.0, p99 1.0, max 1   [open marker: no]
+    stop_reason CONVERGED 600, MAXIT 0, STALL 0   nonstationary 0.0000
+    verdicts OK 600, MAXIT 0, BOUNDARY 0, STALL 0, ILLCOND 0
+    cert_pass 1.0000, boundary 0.0000, illcond 0.0000, GROSS 0.0000
+    n_iter med 24.0, p95 24.0, max 24   cond(H_s) max 3.79
+  point complete in 89.8 s
+
+=====================================================================
+CSV written: ctA2_sweep_summary.csv, ctA2_sweep_trials.csv
+Total runtime 1544.2 s (25.7 min).
+
+REMINDERS FOR THE PROSE SESSION, not conclusions:
+  * Lead with the joint statistic. It is invariant to the rotation
+    that makes either marginal look high or low.
+  * Permitted: correct scale and SNR dependence, not vacuous.
+    Forbidden: attainment, efficiency, tightness.
+  * Do not describe the estimator as converged in all trials.
+  * -15 dB is a COST-SEPARATION threshold and must never be
+    presented as an estimator threshold (spec v2 Sec. 12.3).
+=====================================================================

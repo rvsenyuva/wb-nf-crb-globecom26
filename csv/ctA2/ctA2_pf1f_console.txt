@@ -1,0 +1,91 @@
+=====================================================================
+  CT-A2 CLOSURE ADDENDUM -- PF-1f
+  Test A: population pseudo-true point            (OPEN-6)
+  Test C: deterministic bandwidth law, Ledger C-13 (OPEN-7)
+  Noise-free and deterministic. No Monte Carlo.
+=====================================================================
+
+Configuration
+  M 256, N_RF 16, K_s 64, B 400 MHz, theta_0 40.0 deg, r_0 5.0 m
+  mean(delta_k)   = -3.4694e-18  (symmetric grid; must be ~0)
+  mean(delta_k^2) = 1.753196e-05
+  max|delta_k|    = 7.140000e-03  (0.7140 percent)
+
+--- BLOCKING self-check: matched manifold, noise-free stack ------
+  Every matched per-subcarrier cost is minimised at eta_0
+  simultaneously, so the aggregate minimum is exactly there. Any
+  displacement means the noise-free stack is built wrong and
+  NOTHING below is interpretable.
+  d_omega -2.093081e-11   d_kappa -4.049267e-13
+  |d_omega|/sigma_omega(+10dB) = 1.9183e-06  (sigma = 1.091125e-05)
+  captured 1, rank 1, n_iter 2, cert_pass 1
+  self-check: PASS
+
+=====================================================================
+  TEST A -- POPULATION PSEUDO-TRUE POINT (OPEN-6)
+=====================================================================
+  Population displacement (noise-free, alpha_model = 1)
+    d_omega -3.290251e-04   d_kappa +8.815560e-07
+    d_r     -4.391518e-03 m d_theta +9.334522e-03 deg
+  captured 1, rank 1, n_iter 24, cert_pass 1, verdict OK
+
+  Comparison against the measured +10 dB bias (N_MC = 600)
+  coord            population         measured      ratio
+  omega         -3.290251e-04    -3.316975e-04     0.9919
+  kappa         +8.815560e-07    +9.042349e-07     0.9749
+  r [m]         -4.391518e-03    -4.537350e-03     0.9679
+  theta[deg]    +9.334522e-03    +9.410321e-03     0.9919
+
+  worst |ratio - 1| = 0.0321, signs consistent: YES
+  VERDICT: CONFIRMED. The bias floor is a population-geometric
+  effect of the narrowband manifold. An implementation error in
+  the mismatched manifold is EXCLUDED: a coding fault would not
+  reproduce the measured displacement in all four coordinates
+  from an independent noise-free construction. OPEN-6 discharged.
+
+=====================================================================
+  TEST C -- BANDWIDTH LAW (OPEN-7)
+=====================================================================
+  alpha_k(t) = 1 + t*delta_k is EXACTLY bandwidth t*B at the same
+  K_s and the same relative subcarrier positions, so t is a
+  bandwidth axis. Prediction: Delta(t)/t^2 -> constant as t -> 0.
+
+       t    B_MHz        d_omega        d_kappa        d_r [m]   d_theta[deg]
+   0.000        0  +1.203482e-13  -1.396452e-16  +2.966516e-13  -3.410605e-12
+   0.125       50  +3.099017e-05  -3.220172e-10  -1.805771e-04  -8.792920e-04
+   0.250      100  +1.187427e-04  -4.837000e-10  -6.973106e-04  -3.369205e-03
+   0.375      150  +2.468499e-04  +2.090473e-09  -1.471909e-03  -7.004383e-03
+   0.500      200  +3.854833e-04  +1.361600e-08  -2.373005e-03  -1.093856e-02
+   0.750      300  +4.894061e-04  +1.379106e-07  -3.879429e-03  -1.388793e-02
+   1.000      400  -3.290251e-04  +8.815560e-07  -4.391518e-03  +9.334522e-03
+
+  t = 0 blocking check (model equals data, displacement must be 0)
+    d_omega +1.2035e-13, d_kappa -1.3965e-16  -> PASS
+
+  Second-order law: Delta(t)/t^2 must approach a constant
+       t      d_omega/t^2          d_r/t^2      d_theta/t^2
+   0.125    +1.983371e-03    -1.155694e-02    -5.627469e-02
+   0.250    +1.899883e-03    -1.115697e-02    -5.390727e-02
+   0.375    +1.755377e-03    -1.046691e-02    -4.980894e-02
+   0.500    +1.541933e-03    -9.492019e-03    -4.375425e-02
+   0.750    +8.700554e-04    -6.896763e-03    -2.468965e-02
+   1.000    -3.290251e-04    -4.391518e-03    +9.334522e-03
+
+  log-log slope over t = 0.125 to 0.375 (prediction: 2)
+    |d_r|     slope 1.9141
+    |d_omega| slope 1.8941
+  VERDICT: the displacement is second order in the frequency
+  offsets. The symmetric-grid first-order cancellation is exact
+  in this implementation, and Delta*(B) scales as B^2.
+
+=====================================================================
+  Test A: CONFIRMED        Test C: SECOND-ORDER CONFIRMED
+  CSV: ctA2_pf1f_bandwidth.csv, ctA2_pf1f_summary.csv
+  Runtime 10.7 s.
+
+  SCOPE REMINDER. This script does NOT discriminate between the
+  two second-order contributions -- curvature variation versus
+  non-quadratic manifold geometry. That is Test B (OPEN-8),
+  deferred. The permanent mechanism statement in CT_A2_Closure.md
+  Sec. 4 covers BOTH and must not be narrowed on this evidence.
+=====================================================================
