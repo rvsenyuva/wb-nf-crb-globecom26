@@ -29,9 +29,15 @@ csv/
   fig1_alpha_B400MHz.csv             - subcarrier frequency ratios, B = 400 MHz
   fig1_alpha_B800MHz.csv             - subcarrier frequency ratios, B = 800 MHz
   fig2_crb_vs_bw.csv                 - CRB vs bandwidth data
-  fig3_crb_vs_range.csv              - CRB vs range data
+  fig3_crb_vs_range.csv              - CRB vs range data (panel (b) is the
+                                        full-Jacobian bound, see Revision
+                                        Artefacts below)
   fig4_crb_vs_nrf.csv                - CRB vs N_RF data
   simulation_parameters.csv          - full parameter table (Table I)
+  stageD/
+    stageD_D1_ctg.csv                - full-Jacobian range-bound decomposition
+                                        (config x range grid); required by
+                                        wb_crb_globecom2026.m for Fig. 3 panel (b)
 figures/
   fig1_mismatch_heatmap.pdf
   fig2_crb_vs_bw.pdf
@@ -71,6 +77,12 @@ figures/
    ```
 
 Both scripts produce PDF figures and CSV data files in the current directory. Random seed is fixed (`rng(42, 'twister')`) for exact reproducibility.
+
+Note: as of the CT-G range-bound correction (see Revision Artefacts below),
+`wb_crb_globecom2026.m` also reads `../csv/stageD/stageD_D1_ctg.csv` when
+generating Fig. 3. This file must be present at that relative path (i.e.
+`csv/stageD/stageD_D1_ctg.csv` from the repository root) before running
+Step 3.
 
 ## Revision Artefacts (Post-Submission CT-A Bound-Scale Check)
 
@@ -127,6 +139,42 @@ Requires MATLAB R2025b, base MATLAB plus Parallel Computing Toolbox
 nonparametric bootstraps, and the Wilson interval and McNemar p-value are
 closed-form. Sweep runtime is approximately 26 minutes on 6 parallel
 workers.
+
+## Revision Artefacts (Post-Submission CT-G Range-Bound Correction)
+
+Following reviewer comments on the Jacobian used in the manuscript's range
+Cramer-Rao bound (RK-1), Fig. 3 panel (b) (sqrt(CRB_r) vs. range) was
+regenerated under the full-Jacobian bound
+`CRB_r = T_omega + T_kappa + T_cross`, replacing the version that used only
+`T_kappa` (Eq. (19) of the manuscript, which treats theta as known when
+converting kappa-variance to range-variance). The correction reaches
++0.691 dB at r = 1 m and is negligible (0.023 dB) at the r = 5 m operating
+point, so the paper's four locked worked-example anchors are unaffected.
+Fig. 3 panel (a) (sqrt(CRB_theta) vs. range) is unaffected by this
+correction: `T_omega = (2 r cot theta)^2 * CRB_theta` shows CRB_theta is
+an input to the correction, not an output of it.
+
+The correction has structure (a deterministic angle-variance contribution
+decaying roughly as 1/r^2, material below about r = 3 m) but its sign
+varies with the receive combiner realisation across an ensemble; no signed
+or single-magnitude claim about the correction should be inferred beyond
+what panel (b) plots for the paper's specific combiner draw.
+
+### Contents
+
+```
+csv/stageD/stageD_D1_ctg.csv - full-Jacobian range-bound decomposition,
+                                config x range grid (3 configs x 11 ranges),
+                                columns include T_omega, T_kappa, T_cross,
+                                V_fullJac, V_published, sqrtV_fullJac_m
+```
+
+`stageD_D1_ctg.csv` is a P-RUN output of `stageD_ctg_o2_o3_s0c.m`, sprint
+support code held outside this repository. `wb_crb_globecom2026.m` reads
+it directly (via a relative path from `matlab/`) to draw Fig. 3 panel (b)
+and to populate `fig3_crb_vs_range.csv`'s range-bound columns; it is
+required to reproduce Fig. 3 as published. Fig. 3 panel (a) and Figs.
+1, 2, 4 are unaffected and reproduce exactly as before.
 
 ## Simulation Parameters
 

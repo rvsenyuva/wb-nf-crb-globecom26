@@ -233,6 +233,60 @@ CRB_theta_r_wb = zeros(n_r, 1);  CRB_r_r_wb = zeros(n_r, 1);
 CRB_theta_r_nb = zeros(n_r, 1);  CRB_r_r_nb = zeros(n_r, 1);
 CRB_theta_r_fa = zeros(n_r, 1);  CRB_r_r_fa = zeros(n_r, 1);  % full-array
 
+% =========================================================================
+% BOUND-DEFINITION NOTICE (added T-06, decision D10, 2026-08-10).
+% -------------------------------------------------------------------------
+% Panel (b) of GLOBECOM Fig. 3 (sqrt(CRB_r) vs range) plots the
+% FULL-JACOBIAN range bound (CRB_r = T_omega + T_kappa + T_cross), not
+% Eq. (19) of the manuscript. Eq. (19) takes C_kappa,kappa from the full
+% FIM inverse and converts kappa-variance to r-variance via a Jacobian
+% that treats theta as KNOWN; per RK-1 (correctness-risk register,
+% GLOBECOM2026_Revision_ReviewerFeedback.md Section 9) this is neither
+% the true joint (unconditional) range bound nor the strict known-angle
+% bound. Gate CT-G (Sprint_Closure_Register.md, Session D+ closure,
+% 2026-08-05) found the omitted omega/kappa cross term produces up to
+% +0.691 dB of correction at r = 1 m (PASS-A at r = 5 m, |delta| =
+% 0.0233 dB; FAIL-B over the full sweep), so the four locked worked-
+% example anchors at r = 5 m are unaffected but the Fig. 3 curve itself
+% must be regenerated under the corrected bound.
+%
+% The full-Jacobian values are sourced from csv/stageD/stageD_D1_ctg.csv,
+% a P-RUN output of a SEPARATE script (stageD_ctg_o2_o3_s0c.m, sprint
+% support code, not part of this repository's figure-reproduction path)
+% rather than being recomputed inline here.
+%
+% Panel (a) (sqrt(CRB_theta) vs range) is UNAFFECTED and still uses
+% CRB_theta_r_nb/wb/fa from the loop below unchanged: the identity
+% T_omega = (2 r cot theta)^2 * CRB_theta shows CRB_theta is an INPUT to
+% the correction, never its output, verified to 16 digits.
+%
+% CRB_r_r_nb/wb/fa (Eq. 19) are STILL computed below and still printed
+% to console as a diagnostic value, but as of this edit they are NOT
+% what panel (b) plots or what fig3_crb_vs_range.csv's r-columns record.
+% Do not restore them to the panel (b) plot calls without re-opening
+% gate CT-G.
+% =========================================================================
+
+% --- Load full-Jacobian range-bound values (panel (b) only), P-RUN ---
+% Source: csv/stageD/stageD_D1_ctg.csv (config x r_m grid; 3 configs x
+% 11 ranges). Path is relative to this script's location (matlab/), per
+% the repository's existing run-from-matlab/ convention.
+T_ctg = readtable('../csv/stageD/stageD_D1_ctg.csv');
+CRBr_r_nb_FJ = zeros(n_r, 1);
+CRBr_r_wb_FJ = zeros(n_r, 1);
+CRBr_r_fa_FJ = zeros(n_r, 1);
+for ir = 1:n_r
+    r_val = r_sweep(ir);
+    row_nb = T_ctg(strcmp(T_ctg.config, 'NB_compressed') & T_ctg.r_m == r_val, :);
+    row_wb = T_ctg(strcmp(T_ctg.config, 'WB_compressed') & T_ctg.r_m == r_val, :);
+    row_fa = T_ctg(strcmp(T_ctg.config, 'WB_fullarray')  & T_ctg.r_m == r_val, :);
+    assert(height(row_nb) == 1 && height(row_wb) == 1 && height(row_fa) == 1, ...
+           'T-06: stageD_D1_ctg.csv row count mismatch at r = %g m', r_val);
+    CRBr_r_nb_FJ(ir) = row_nb.sqrtV_fullJac_m;
+    CRBr_r_wb_FJ(ir) = row_wb.sqrtV_fullJac_m;
+    CRBr_r_fa_FJ(ir) = row_fa.sqrtV_fullJac_m;
+end
+
 % Full-array combiner: W_full = I_M (identity)
 W_full = eye(M);
 
@@ -295,12 +349,13 @@ text(0.05, 0.05, '(a)', 'Units', 'normalized', 'FontSize', IEEE_font_size, ...
      'FontWeight', 'bold', 'VerticalAlignment', 'bottom');
 
 ax3b = subplot(1,2,2);
-semilogy(r_sweep, sqrt(CRB_r_r_nb), 'r--s', ...
+% Full-Jacobian bound (decision D10) -- see BOUND-DEFINITION NOTICE above.
+semilogy(r_sweep, CRBr_r_nb_FJ, 'r--s', ...
          'LineWidth', IEEE_line_width, 'MarkerSize', IEEE_marker_size-1); hold on;
-semilogy(r_sweep, sqrt(CRB_r_r_wb), 'b-o', ...
+semilogy(r_sweep, CRBr_r_wb_FJ, 'b-o', ...
          'LineWidth', IEEE_line_width, 'MarkerSize', IEEE_marker_size-1, ...
          'MarkerFaceColor', 'b');
-semilogy(r_sweep, sqrt(CRB_r_r_fa), 'k:d', ...
+semilogy(r_sweep, CRBr_r_fa_FJ, 'k:d', ...
          'LineWidth', 1.0, 'MarkerSize', IEEE_marker_size-2);
 xline(r_EBRD, '-.', 'Color', [0 0.6 0], 'LineWidth', 0.8);
 xlabel('Range $r$ [m]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
@@ -325,13 +380,15 @@ exportgraphics(fig3, 'fig3_crb_vs_range.pdf', 'ContentType', 'vector');
 fprintf('\n  Saved: fig3_crb_vs_range.pdf\n\n');
 
 % --- CSV export for Fig 3 ---
+% Panel (b) columns below are full-Jacobian (decision D10), not Eq. (19).
+% See BOUND-DEFINITION NOTICE above.
 T_fig3 = table(r_sweep(:), ...
                sqrt(CRB_theta_r_nb(:))*180/pi, ...
                sqrt(CRB_theta_r_wb(:))*180/pi, ...
                sqrt(CRB_theta_r_fa(:))*180/pi, ...
-               sqrt(CRB_r_r_nb(:)), ...
-               sqrt(CRB_r_r_wb(:)), ...
-               sqrt(CRB_r_r_fa(:)), ...
+               CRBr_r_nb_FJ(:), ...
+               CRBr_r_wb_FJ(:), ...
+               CRBr_r_fa_FJ(:), ...
     'VariableNames', {'Range_m', ...
                       'sqrt_CRB_theta_NB_deg', ...
                       'sqrt_CRB_theta_WB_deg', ...
