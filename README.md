@@ -176,6 +176,42 @@ and to populate `fig3_crb_vs_range.csv`'s range-bound columns; it is
 required to reproduce Fig. 3 as published. Fig. 3 panel (a) and Figs.
 1, 2, 4 are unaffected and reproduce exactly as before.
 
+## Revision Artefacts (Post-Submission K_s-Cap Sensitivity Check)
+
+Following reviewer comments requesting a sensitivity check on the K_s = 512
+subcarrier cap used throughout the manuscript, the geometric-diversity
+residual `Delta_GD` (the combiner-dependent term discussed in the
+Interpretation paragraph of Section IV) was recomputed at fixed
+B = 400 MHz over K_s in {64, 128, 256, 512, 1024, 3333}, where 3333 is the
+full subcarrier count at this bandwidth (K = round(B / Delta_f)). The
+K_s = 1 reference point used to form `Total_dB` is a dedicated
+single-subcarrier evaluation at B = 400 MHz (centre frequency), distinct
+from the B = 0.12 MHz point used as the first bandwidth-sweep entry
+elsewhere in `wb_crb_globecom2026.m`.
+
+`Delta_GD` varies by only 0.006 dB across the full K_s range tested, and
+the operating value at K_s = 512 sits within 0.0006 dB of the full-band
+(K_s = 3333) limit, confirming the residual reported in the manuscript is
+not an artefact of the subcarrier cap.
+
+### Contents
+
+```
+matlab/wb_crb_ks_sweep.m       - K_s sweep script (fixed B = 400 MHz)
+csv/ks_sweep/
+  wb_crb_ks_sweep_20260812_203138.csv
+                                - sweep output: K_s, sqrt(CRB_r) [m],
+                                  Total_dB, Delta_DD_dB, Delta_GD_dB
+```
+
+`wb_crb_ks_sweep.m` reuses the FIM and pseudoinverse routines from
+`wb_crb_globecom2026.m` unmodified and the same fixed seed
+(`rng(42, 'twister')`), so the K_s = 512 row reproduces the manuscript's
+worked-example value (sqrt(CRB_r) = 487.12 um) as an internal sanity
+check before the sweep is reported. This script and its CSV output
+produced the K_s-sweep numbers quoted in the manuscript's Interpretation
+paragraph (Section IV).
+
 ## Simulation Parameters
 
 | Parameter | Symbol | Value |
