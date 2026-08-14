@@ -212,6 +212,39 @@ check before the sweep is reported. This script and its CSV output
 produced the K_s-sweep numbers quoted in the manuscript's Interpretation
 paragraph (Section IV).
 
+## Revision Artefacts (Post-Submission Fig. 3 Legend/Label Correction)
+
+The vertical reference line in Fig. 3 (`fig3_crb_vs_range.pdf`, both
+panels) was previously labelled "EBRD" and attributed to the effective
+beamfocused Rayleigh distance metric of Hussain et al. This was a
+mislabel: the quantity actually plotted,
+`r_fresnel = D_ap^2 / (4 * lambda_c)` (equivalently `r_RD / 8`), is the
+classical radiating near-field (Fresnel) distance, a standard
+antenna-theory quantity unrelated to Hussain et al.'s polar-domain
+metric. The value itself (~43.5 m) was not wrong, only mislabelled; the
+in-plot legend now reads "NF (Fresnel) dist." and cites Balanis,
+*Antenna Theory: Analysis and Design*, 4th ed., Wiley, 2016, in the
+manuscript text. No CRB computation changed: the corrected
+`fig3_crb_vs_range.csv` is numerically identical (relative error 0,
+verified against the pre-correction committed version) to the prior
+release across all six `sqrt_CRB_*` columns.
+
+### Contents
+
+```
+matlab/wb_crb_globecom2026.m - variable renamed r_EBRD -> r_fresnel
+                                (definition, console output, both xline
+                                calls, legend string); formula unchanged
+figures/fig3_crb_vs_range.pdf - regenerated with corrected legend text
+csv/simulation_parameters.csv - row label r_EBRD_m -> r_fresnel_m,
+                                 value unchanged (43.5435267857143 m)
+```
+
+This is a label/citation correction only; no numerical or CRB-methodology
+change accompanies this revision. The corresponding manuscript-side
+relabeling (prose, caption, bibliography) is tracked in the paper's
+Dropbox/KB working copy, not in this repository.
+
 ## Simulation Parameters
 
 | Parameter | Symbol | Value |
