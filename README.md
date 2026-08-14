@@ -245,6 +245,70 @@ change accompanies this revision. The corresponding manuscript-side
 relabeling (prose, caption, bibliography) is tracked in the paper's
 Dropbox/KB working copy, not in this repository.
 
+## Revision Artefacts (Post-Submission Fixed-Total-Energy Check)
+
+Reviewer items R3-4 and R4-2 asked for the paper's data-diversity gain to
+also be reported under an alternative fixed-total-pilot-energy convention,
+where a fixed energy budget is spread over `K_s` subcarriers rather than
+each subcarrier transmitting at the same fixed power. The manuscript's
+Remark~1 (Energy-Normalization Convention) had predicted, based on a
+linear-FIM extrapolation of the same `beta_k` machinery underlying
+Proposition~1, that this renormalization would make the data-diversity
+gain collapse toward approximately 0 dB, leaving only the small
+geometric-diversity residual (~+0.70 dB). The Remark explicitly deferred
+a verified numerical value to a dedicated check.
+
+That check (`wb_crb_fixed_energy_sweep.m`) rescales per-subcarrier path
+power as `p_scaled = p_true / K_s` (noise variance held fixed) and
+recomputes the wideband FIM directly via the full nonlinear per-subcarrier
+Slepian-Bangs FIM at each `K_s` -- no `beta_k` shortcut, since those
+values were characterized only at the paper's higher-SNR default
+operating point. **The predicted collapse does not occur.** The measured
+wideband-to-narrowband CRB change ranges from -0.57 dB (`K_s = 64`) to
+-12.01 dB (`K_s = 3333`), with -5.01 dB at the paper's default operating
+point (`K_s = 512`). This is reported in the manuscript as a new quantity,
+`Delta_FE`, rather than relabeled as the geometric-diversity residual
+`Delta_GD`: calling it `Delta_GD` would presuppose the very
+linear-in-power cancellation the check disproves. Proposition~1 itself is
+unaffected; its fixed per-subcarrier-power convention remains the
+physically natural model for OFDM pilot-based estimation.
+
+As a validation gate, the identical FIM-summing code, run with unscaled
+`p` (the standard convention) across the same six `K_s` values, reproduced
+the already-committed T-11 sweep CSV to a maximum relative error of
+2.2e-15 (machine precision) before the fixed-energy numbers were trusted.
+
+### Contents
+
+```
+matlab/wb_crb_fixed_energy_sweep.m - fixed-total-energy K_s sweep script
+                                      (fixed B = 400 MHz); includes an
+                                      internal Gate 0 regression check
+                                      against the T-11 CSV
+csv/fixed_energy_sweep/
+  wb_crb_fixed_energy_sweep_20260814_175135.csv
+                                    - sweep output: K_s, SNR_eff_dB,
+                                      sqrtCRBr_fixedEnergy_m, Total_dB,
+                                      Delta_DD_dB (identically 0, by the
+                                      rescaling construction), Delta_GD_dB
+                                      (equal to Total_dB in this script's
+                                      internal convention; reported in the
+                                      manuscript as Delta_FE, see above),
+                                      cond_J, n_singular
+```
+
+`wb_crb_fixed_energy_sweep.m` reuses the FIM and pseudoinverse routines
+from `wb_crb_globecom2026.m` unmodified (same pattern as
+`wb_crb_ks_sweep.m`), and the same fixed seed (`rng(42, 'twister')`) and
+single combiner draw used throughout this repository -- not a
+combiner-ensemble study. This script and its CSV output produced the
+fixed-total-energy numbers quoted in the manuscript's Remark~1 and in
+Section V-F (Synthesis and Discussion). The underlying mechanism
+(compressed-domain Slepian-Bangs FIM information content is not linear in
+per-subcarrier path power at low effective SNR) was independently
+cross-checked via second-opinion consultation; only the P-RUN numbers
+above were promoted to the manuscript text.
+
 ## Simulation Parameters
 
 | Parameter | Symbol | Value |
