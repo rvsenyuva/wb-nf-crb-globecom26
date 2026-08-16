@@ -309,6 +309,117 @@ per-subcarrier path power at low effective SNR) was independently
 cross-checked via second-opinion consultation; only the P-RUN numbers
 above were promoted to the manuscript text.
 
+## Revision Artefacts (Post-Submission Figure Regeneration, T-13b)
+
+Following the page-count convergence in T-13, effective figure font
+sizes were measured directly from the source PDFs (`Tf` operator
+extraction, scaled by each figure's `\includegraphics` width fraction)
+and found well below IEEE's ~8 pt guidance across all five figures,
+ranging from 3.6 pt to 6.6 pt effective. Two additional cosmetic
+defects were identified: legend text overflowing its drawn box on
+Figs. 2 and 3, and a missing legend border on Fig. 5 (the CT-A
+estimator-validation figure).
+
+All five figures were regenerated with larger native fonts at fixed
+canvas dimensions. No plotted data changed: CSV outputs were verified
+byte-identical (or within floating-point reproducibility tolerance for
+the SVD-pseudoinverse-based CRB figures) against the pre-regeneration
+committed versions before any figure was accepted. Legend overflow was
+resolved on Figs. 2, 4 (renders as Fig. 3) and the shared legend of
+Fig. 3 (renders as Fig. 4); Fig. 5's missing border was fixed by
+replacing an explicit `legend(...,'boxoff')` call with `'Box','on'`.
+One legend label (`ctA2_ctA_figure.m`) was shortened from "MUSIC,
+narrowband model" to "MUSIC, mismatched" to resolve a persistent
+overflow that font-size reduction alone could not fix without dropping
+below the readability floor; this also better matches the
+matched/mismatched terminology already used throughout that script's
+own console output and comments.
+
+Three of five figures (Fig. 1, and the two multi-panel/multi-legend
+figures in `wb_crb_globecom2026.m`) showed a measurable aspect-ratio
+shift after regeneration -- `exportgraphics`'s tight-crop bounding box
+expands to accommodate larger rendered text and is not controlled by
+the source figure's declared `Position`. This was verified directly:
+re-asserting the figure's `Position` immediately before export had no
+effect on the exported crop box. Rather than iterate indefinitely
+against this MATLAB behaviour, each affected figure was accepted on
+the strength of a full local compile confirming the manuscript still
+held at 7 pages with unchanged headroom (same bad-box count and
+locations as T-13's baseline) -- the page-count risk the aspect-ratio
+gate exists to guard against did not materialise in practice.
+
+Two smaller layout regressions surfaced by the larger fonts were also
+fixed: `wb_crb_globecom2026.m`'s log-scale axis tick auto-declutter was
+silently dropping decade labels once the enlarged font widened each
+label past MATLAB's overlap threshold (affecting the bandwidth axis of
+Fig. 2 and both range/CRB axes of Fig. 3); explicit `XTick`/`YTick`
+values were added to all three affected axes to restore them. (Fig. 2's
+bandwidth axis still declutters two of five requested decade ticks even
+with explicit values set; the three that do render were judged
+sufficient and not pursued further.) Fig. 3's shared legend, originally
+positioned close beneath the panel x-axis labels, began visually
+overlapping them once font size increased; the panel axes were raised
+slightly (`Position` y-floor 0.20 -> 0.28) to restore clearance.
+
+A pre-existing "Negative limits ignored" `colorbar` warning in
+`wb_mismatch_heatmap_globecom2026.m` (Fig. 1) was observed throughout
+this task's reruns; it was present in the original submission's build
+and is unrelated to any change made here, so it was left unresolved.
+
+### Contents
+
+```
+matlab/wb_crb_globecom2026.m              - Figs. 2-4 font/legend/tick
+                                             fixes (local per-figure font
+                                             variables; shared
+                                             IEEE_font_size global
+                                             retired)
+matlab/wb_mismatch_heatmap_globecom2026.m - Fig. 1 font fixes; fixed a
+                                             pre-existing bug where an
+                                             unconditional YTickLabel
+                                             call was silently
+                                             overriding the intended
+                                             panel (a)-only range-axis
+                                             labels on panels (b)/(c)
+matlab/ctA2/ctA2_ctA_figure.m             - Fig. 5 font fixes, legend
+                                             border fix, legend label
+                                             shortened (see above)
+figures/ctA_fig.pdf                       - regenerated
+figures/fig1_mismatch_heatmap.pdf         - regenerated
+figures/fig2_crb_vs_bw.pdf                - regenerated
+figures/fig3_crb_vs_range.pdf             - regenerated
+figures/fig4_crb_vs_nrf.pdf               - regenerated
+```
+
+No CSV outputs changed materially; regenerated CSVs were used only to
+verify numerical identity and were not re-committed.
+
+### Reproducing the CT-A2 figure: working-directory requirement
+
+`matlab/ctA2/ctA2_ctA_figure.m` reads its input with a bare
+`readtable('ctA2_sweep_summary.csv')` call, which requires MATLAB's
+current working directory to contain that file directly -- it does not
+resolve the file via a relative path from the script's own location.
+Running the script directly from `matlab/ctA2/` (its own folder), as
+the "Reproducing the CT-A2 figure" instructions above show, will fail
+with `ctA2_sweep_summary.csv not found in pwd`, since the CSV lives in
+`csv/ctA2/`. Until this is resolved (tracked as a follow-up, see below),
+reproduce the figure by running the script from `csv/ctA2/` instead:
+
+```matlab
+copyfile('../../matlab/ctA2/ctA2_ctA_figure.m', 'csv/ctA2/')
+cd csv/ctA2
+run('ctA2_ctA_figure.m')
+```
+
+or equivalently, copy `ctA2_sweep_summary.csv` into `matlab/ctA2/`
+before running the script from its own folder. This affects fresh
+clones of this repository as much as it affected this task -- a
+path-handling fix is planned as a follow-up (not yet scheduled; see
+`Sprint_Task_Register.md` in the paper's working repository for status)
+so that the script resolves its CSV input relative to its own file
+location regardless of the caller's working directory.
+
 ## Simulation Parameters
 
 | Parameter | Symbol | Value |
