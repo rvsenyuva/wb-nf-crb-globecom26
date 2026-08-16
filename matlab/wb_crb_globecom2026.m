@@ -182,22 +182,23 @@ end
 fprintf('  ---------+------+------------+-----------+----------\n\n');
 
 % --- GLOBECOM Fig. 2: CRB vs Bandwidth (range only, single-column) ---
+fig2_font = 13;      % T-13b: local override, does not affect Figs 3/4
+fig2_legend_font = 9; % T-13b: legend fix (Section 1.2 overflow)
 fig2 = figure('Units', 'inches', 'Position', [1 1 IEEE_single_col_in 2.6]);
 loglog(B_sweep_MHz, sqrt(CRB_r_vs_B), 'b-o', ...
        'LineWidth', IEEE_line_width, 'MarkerSize', IEEE_marker_size, ...
        'MarkerFaceColor', 'b');
 hold on;
 loglog(B_sweep_MHz, sqrt(CRB_r_ref), 'k--', 'LineWidth', 1.0);
-xlabel('Bandwidth $B$ [MHz]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
-ylabel('$\sqrt{\mathrm{CRB}_r}$ [m]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
-legend({'Wideband CRB', '$1/\sqrt{K}$ scaling (data only)'}, ...
-       'Interpreter', 'latex', 'FontSize', 7);
+xlabel('Bandwidth $B$ [MHz]', 'Interpreter', 'latex', 'FontSize', fig2_font);
+ylabel('$\sqrt{\mathrm{CRB}_r}$ [m]', 'Interpreter', 'latex', 'FontSize', fig2_font);
 lgd2 = legend({'Wideband CRB', '$1/\sqrt{K}$ scaling (data only)'}, ...
-       'Interpreter', 'latex', 'Location', 'northeast', 'FontSize', 7);
+       'Interpreter', 'latex', 'Location', 'northeast', 'FontSize', fig2_legend_font);
 lgd2.ItemTokenSize = [20, 18];
 grid on;
-set(gca, 'FontSize', IEEE_font_size);
+set(gca, 'FontSize', fig2_font);
 set(gca, 'TickLabelInterpreter', 'latex');
+set(gca, 'XTick', [1e-1 1e0 1e1 1e2 1e3]);
 
 exportgraphics(fig2, 'fig2_crb_vs_bw.pdf', 'ContentType', 'vector');
 fprintf('  Saved: fig2_crb_vs_bw.pdf\n\n');
@@ -331,6 +332,8 @@ for ir = 1:n_r
 end
 
 % --- GLOBECOM Fig. 3: CRB vs Range (double-column, 2 panels) ---
+fig3_font = 13;         % T-13b: local override (last use of shared font size below)
+fig3_legend_font = 9;   % T-13b: legend font, matches Figs 2/4's accepted pattern
 fig3 = figure('Units', 'inches', 'Position', [1 1 IEEE_double_col_in 3.0]);
 
 ax3a = subplot(1,2,1);
@@ -342,10 +345,11 @@ h3a_wb = semilogy(r_sweep, sqrt(CRB_theta_r_wb)*180/pi, 'b-o', ...
 h3a_fa = semilogy(r_sweep, sqrt(CRB_theta_r_fa)*180/pi, 'k:d', ...
          'LineWidth', 1.0, 'MarkerSize', IEEE_marker_size-2);
 h3a_eb = xline(r_fresnel, '-.', 'Color', [0 0.6 0], 'LineWidth', 0.8);
-xlabel('Range $r$ [m]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
-ylabel('$\sqrt{\mathrm{CRB}_\theta}$ [deg]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
-grid on; set(gca, 'FontSize', IEEE_font_size);
-text(0.05, 0.05, '(a)', 'Units', 'normalized', 'FontSize', IEEE_font_size, ...
+xlabel('Range $r$ [m]', 'Interpreter', 'latex', 'FontSize', fig3_font);
+ylabel('$\sqrt{\mathrm{CRB}_\theta}$ [deg]', 'Interpreter', 'latex', 'FontSize', fig3_font);
+grid on; set(gca, 'FontSize', fig3_font);
+set(gca, 'XTick', [0 20 40 60 80 100]);
+text(0.05, 0.05, '(a)', 'Units', 'normalized', 'FontSize', fig3_font, ...
      'FontWeight', 'bold', 'VerticalAlignment', 'bottom');
 
 ax3b = subplot(1,2,2);
@@ -358,20 +362,25 @@ semilogy(r_sweep, CRBr_r_wb_FJ, 'b-o', ...
 semilogy(r_sweep, CRBr_r_fa_FJ, 'k:d', ...
          'LineWidth', 1.0, 'MarkerSize', IEEE_marker_size-2);
 xline(r_fresnel, '-.', 'Color', [0 0.6 0], 'LineWidth', 0.8);
-xlabel('Range $r$ [m]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
-ylabel('$\sqrt{\mathrm{CRB}_r}$ [m]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
-grid on; set(gca, 'FontSize', IEEE_font_size);
-text(0.05, 0.05, '(b)', 'Units', 'normalized', 'FontSize', IEEE_font_size, ...
+xlabel('Range $r$ [m]', 'Interpreter', 'latex', 'FontSize', fig3_font);
+ylabel('$\sqrt{\mathrm{CRB}_r}$ [m]', 'Interpreter', 'latex', 'FontSize', fig3_font);
+grid on; set(gca, 'FontSize', fig3_font);
+set(gca, 'XTick', [0 20 40 60 80 100]);
+set(gca, 'YTick', [1e-5 1e-4 1e-3 1e-2 1e-1 1e0]);
+text(0.05, 0.05, '(b)', 'Units', 'normalized', 'FontSize', fig3_font, ...
      'FontWeight', 'bold', 'VerticalAlignment', 'bottom');
 
 % Raise subplots to make room for shared legend below
-ax3a.Position(2) = 0.20;  ax3a.Position(4) = 0.70;
-ax3b.Position(2) = 0.20;  ax3b.Position(4) = 0.70;
+% T-13b: floor raised from 0.20 to 0.28 to open clearance between each
+% panel's x-axis label and the legend box, which became cramped once
+% fonts were enlarged (author-reported overlap).
+ax3a.Position(2) = 0.28;  ax3a.Position(4) = 0.62;
+ax3b.Position(2) = 0.28;  ax3b.Position(4) = 0.62;
 
 % Shared horizontal legend below both subplots
 lgd3 = legend([h3a_nb, h3a_wb, h3a_fa, h3a_eb], ...
               'NB compressed', 'WB compressed', 'WB full-array', 'NF (Fresnel) dist.', ...
-              'Interpreter', 'latex', 'FontSize', 7, ...
+              'Interpreter', 'latex', 'FontSize', fig3_legend_font, ...
               'Orientation', 'horizontal', 'NumColumns', 4);
 set(lgd3, 'Units', 'normalized');
 lgd3.Position = [0.12, 0.01, 0.78, 0.05];
@@ -459,20 +468,22 @@ CRB_theta_fa_ref = J_fa_ref_inv(1,1) / d_omega_d_theta^2;
 fprintf('  Full-array (M=%d) | sqrt(CRB_r)=%.6f m\n', M, sqrt(CRB_r_fa_ref));
 
 % --- GLOBECOM Fig. 4: CRB vs N_RF (single-column) ---
+fig4_font = 13;        % T-13b: local override, matches Fig 2's accepted result
+fig4_legend_font = 9;  % T-13b: legend fix (Section 1.2 overflow), matches Fig 2
 fig4 = figure('Units', 'inches', 'Position', [1 1 IEEE_single_col_in 2.6]);
 semilogy(N_RF_sweep, sqrt(CRB_r_nrf), 'b-o', ...
          'LineWidth', IEEE_line_width, 'MarkerSize', IEEE_marker_size, ...
          'MarkerFaceColor', 'b');
 hold on;
 yline(sqrt(CRB_r_fa_ref), 'k--', 'LineWidth', 1.0);
-xlabel('Number of RF chains $N_\mathrm{RF}$', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
-ylabel('$\sqrt{\mathrm{CRB}_r}$ [m]', 'Interpreter', 'latex', 'FontSize', IEEE_font_size);
+xlabel('Number of RF chains $N_\mathrm{RF}$', 'Interpreter', 'latex', 'FontSize', fig4_font);
+ylabel('$\sqrt{\mathrm{CRB}_r}$ [m]', 'Interpreter', 'latex', 'FontSize', fig4_font);
 legend({'Compressed CRB', 'Full-array CRB ($N_\mathrm{RF}=M$)'}, ...
-       'Interpreter', 'latex', 'FontSize', 7, 'Location', 'northeast');
+       'Interpreter', 'latex', 'FontSize', fig4_legend_font, 'Location', 'northeast');
 lgd4 = gca().Legend;
 lgd4.ItemTokenSize = [20, 18];
 grid on;
-set(gca, 'FontSize', IEEE_font_size, 'XTick', N_RF_sweep);
+set(gca, 'FontSize', fig4_font, 'XTick', N_RF_sweep);
 set(gca, 'TickLabelInterpreter', 'latex');
 
 exportgraphics(fig4, 'fig4_crb_vs_nrf.pdf', 'ContentType', 'vector');

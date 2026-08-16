@@ -93,7 +93,7 @@ C_MIS = [0.8500 0.3250 0.0980];
 fig = figure('Units','inches','Position',[1 1 3.5 2.5], ...
              'Color','w','PaperPositionMode','auto');
 ax = axes(fig); hold(ax,'on'); box(ax,'on');
-set(ax,'YScale','log','FontName','Times New Roman','FontSize',8, ...
+set(ax,'YScale','log','FontName','Times New Roman','FontSize',13.5, ...
        'LineWidth',0.6,'TickDir','in','XMinorTick','off');
 
 % ---- Bound. Plotted FIRST so the RMSE curves sit above it. --------------
@@ -103,8 +103,8 @@ hB = plot(ax, x, Tm.sqrt_CRB_r_m, '-', 'Color', C_BND, 'LineWidth', 1.2);
 hM = loc_curve(ax, x, Tm, C_MAT, 'o');
 hX = loc_curve(ax, x, Tx, C_MIS, 's');
 
-xlabel(ax, 'SNR (dB)', 'FontName','Times New Roman','FontSize',8);
-ylabel(ax, 'RMSE in range (m)', 'FontName','Times New Roman','FontSize',8);
+xlabel(ax, 'SNR (dB)', 'FontName','Times New Roman','FontSize',13.5);
+ylabel(ax, 'RMSE in range (m)', 'FontName','Times New Roman','FontSize',13.5);
 xlim(ax, [min(x)-1.5, max(x)+1.5]);
 xticks(ax, [-20 -15 -10 -5 0 5 10]);
 
@@ -120,9 +120,9 @@ end
 grid(ax,'on'); set(ax,'GridAlpha',0.15,'MinorGridAlpha',0.07);
 
 lg = legend(ax, [hB hM hX], ...
-    {'$\sqrt{\mathrm{CRB}_r}$', 'MUSIC, matched', 'MUSIC, narrowband model'}, ...
-    'Interpreter','latex','Location','northeast','FontSize',7);
-legend(ax,'boxoff'); set(lg,'ItemTokenSize',[12 8]);
+    {'$\sqrt{\mathrm{CRB}_r}$', 'MUSIC, matched', 'MUSIC, mismatched'}, ...
+    'Interpreter','latex','Location','northeast','FontSize',10);
+set(lg,'ItemTokenSize',[12 8],'Box','on','EdgeColor',[0 0 0]);
 
 exportgraphics(fig, 'ctA_fig.pdf', 'ContentType','vector','BackgroundColor','white');
 exportgraphics(fig, 'ctA_fig.png', 'Resolution',300,'BackgroundColor','white');

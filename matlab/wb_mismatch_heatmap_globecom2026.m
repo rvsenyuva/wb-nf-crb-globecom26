@@ -135,26 +135,29 @@ for ib = 1:N_B
 
     % Axis labels
     xlabel('$\alpha_k = f_k / f_c$', ...
-           'Interpreter', 'latex', 'FontSize', 8);
+           'Interpreter', 'latex', 'FontSize', 16);
     if ib == 1
         ylabel('Range $r$ [m]', ...
-               'Interpreter', 'latex', 'FontSize', 8);
+               'Interpreter', 'latex', 'FontSize', 16);
     else
         set(ax, 'YTickLabel', []);
     end
 
     % Panel title (inside, no sgtitle)
     title(sprintf('%s $B = %d$ MHz', panel_labels{ib}, B/1e6), ...
-          'Interpreter', 'latex', 'FontSize', 8);
+          'Interpreter', 'latex', 'FontSize', 16);
 
     colormap(ax, parula);
     caxis([c_min, c_max]);
 
-    set(ax, 'FontSize', 8, 'TickLabelInterpreter', 'latex');
+    set(ax, 'FontSize', 16, 'TickLabelInterpreter', 'latex');
 
-    % Y-tick at selected values
+    % Y-tick at selected values (labels shown on panel (a) only -- see
+    % ib==1 branch above; panels (b)/(c) share the same range axis)
     set(ax, 'YTick', [1 2 5 10 20 50 100]);
-    set(ax, 'YTickLabel', {'1','2','5','10','20','50','100'});
+    if ib == 1
+        set(ax, 'YTickLabel', {'1','2','5','10','20','50','100'});
+    end
 
     % Add 5% contour line
     hold on;
@@ -166,10 +169,10 @@ end
 
 % Shared colorbar on the right
 cb = colorbar('Position', [0.92 0.18 0.015 0.72]);
-cb.FontSize = 7;
+cb.FontSize = 14;
 cb.TickLabelInterpreter = 'latex';
 cb.Label.Interpreter = 'latex';
-cb.Label.FontSize = 8;
+cb.Label.FontSize = 16;
 cb.Label.String = 'Mismatch $\delta$ [\%]';
 
 % Tighten subplots
@@ -181,6 +184,15 @@ for ib = 1:N_B
 end
 
 %% ---- Export as PDF (vector) --------------------------------------------
+% T-13b fix: exportgraphics's tight-crop auto-expands the bounding box to
+% accommodate the larger fonts/colorbar label introduced by this task,
+% which was silently reopening the aspect ratio (Gate B). Pin the figure's
+% own Position back to the declared 7.16 x 2.2 in canvas immediately
+% before export so the exported box matches the canvas, not the tight
+% content extent.
+set(fig, 'Units', 'inches', 'Position', [1 1 7.16 2.2]);
+%disp(fig.Position)
+%disp(get(gcf,'PaperPosition'))
 exportgraphics(fig, 'fig1_mismatch_heatmap.pdf', ...
                'ContentType', 'vector', 'Resolution', 300);
 fprintf('\nExported: fig1_mismatch_heatmap.pdf\n');
