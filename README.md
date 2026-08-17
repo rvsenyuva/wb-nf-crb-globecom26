@@ -3,7 +3,7 @@
 **IEEE GLOBECOM 2026** - Signal Processing for Communications Track. Accepted for publication. To appear 7-11 December 2026, Macau S.A.R., China.
 
 [![arXiv](https://img.shields.io/badge/arXiv-2604.08531-b31b1b.svg)](https://arxiv.org/abs/2604.08531)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19487208.svg)](https://doi.org/10.5281/zenodo.19487208)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19487207.svg)](https://doi.org/10.5281/zenodo.19487207)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 R. V. Senyuva, Maltepe University, Istanbul, Turkey
@@ -12,7 +12,7 @@ R. V. Senyuva, Maltepe University, Istanbul, Turkey
 
 ## Abstract
 
-Wideband OFDM extremely large-scale MIMO (XL-MIMO) in the near-field Fresnel regime produces per-subcarrier compressed covariances that diverge significantly from the narrowband centre-frequency model at practical 5G NR bandwidths, rendering single-frequency estimators biased. This paper derives the wideband compressed-domain Cramer-Rao bound (CRB) under hybrid analog-digital compression and decomposes the Fisher information gain into a dominant data-diversity component and a secondary geometric-diversity component. Results at 28 GHz with 256 antennas and bandwidths up to 800 MHz reveal that wideband processing provides 27+ dB CRB improvement over the narrowband bound.
+Wideband OFDM extremely large-scale MIMO (XL-MIMO) in the near-field Fresnel regime produces per-subcarrier compressed covariances that diverge significantly from the narrowband centre-frequency model at practical 5G NR bandwidths, rendering single-frequency estimators biased. This paper derives the wideband compressed-domain Cramer-Rao bound (CRB) under hybrid analog-digital compression and decomposes the Fisher information gain into a dominant data-diversity component and a residual driven by beam squint interacting with the analog combiner under hybrid compression. Results at 28 GHz with 256 antennas and bandwidths up to 800 MHz reveal that wideband processing provides 27+ dB CRB improvement over the narrowband bound.
 
 ## Repository Contents
 
@@ -441,7 +441,7 @@ location regardless of the caller's working directory.
 
 - **Covariance mismatch:** Exceeds 5% at all tested bandwidths; reaches 64% at B = 100 MHz, 177% at B = 400 MHz, and 194% at B = 800 MHz.
 - **Data diversity:** Dominant CRB gain mechanism, scaling as 10 x log10(K_s) dB (~27.1 dB at K_s = 512).
-- **Geometric diversity:** Secondary gain of +0.70 dB (range) at B = 400 MHz, growing with fractional bandwidth.
+- **Residual (beam-squint/combiner):** Mean +0.157 dB, standard deviation 0.767 dB over 385 realizations at N_RF = 16, B = 400 MHz -- not a geometric-diversity effect (proven <= 3e-4 dB) but a combiner-dependent fluctuation of either sign, shrinking toward zero as N_RF grows.
 - **Compression gap:** ~12.6 dB at N_RF = 16, narrowing to ~9.4 dB at N_RF = 32.
 
 ## Citation
