@@ -394,31 +394,15 @@ figures/fig4_crb_vs_nrf.pdf               - regenerated
 No CSV outputs changed materially; regenerated CSVs were used only to
 verify numerical identity and were not re-committed.
 
-### Reproducing the CT-A2 figure: working-directory requirement
+### Reproducing the CT-A2 figure: working-directory requirement (fixed)
 
-`matlab/ctA2/ctA2_ctA_figure.m` reads its input with a bare
-`readtable('ctA2_sweep_summary.csv')` call, which requires MATLAB's
-current working directory to contain that file directly -- it does not
-resolve the file via a relative path from the script's own location.
-Running the script directly from `matlab/ctA2/` (its own folder), as
-the "Reproducing the CT-A2 figure" instructions above show, will fail
-with `ctA2_sweep_summary.csv not found in pwd`, since the CSV lives in
-`csv/ctA2/`. Until this is resolved (tracked as a follow-up, see below),
-reproduce the figure by running the script from `csv/ctA2/` instead:
-
-```matlab
-copyfile('../../matlab/ctA2/ctA2_ctA_figure.m', 'csv/ctA2/')
-cd csv/ctA2
-run('ctA2_ctA_figure.m')
-```
-
-or equivalently, copy `ctA2_sweep_summary.csv` into `matlab/ctA2/`
-before running the script from its own folder. This affects fresh
-clones of this repository as much as it affected this task -- a
-path-handling fix is planned as a follow-up (not yet scheduled; see
-`Sprint_Task_Register.md` in the paper's working repository for status)
-so that the script resolves its CSV input relative to its own file
-location regardless of the caller's working directory.
+`matlab/ctA2/ctA2_ctA_figure.m` previously read its input with a bare
+`readtable('ctA2_sweep_summary.csv')` call, which required MATLAB's
+current working directory to contain that file directly. As of this
+commit, the script resolves its CSV input relative to its own file
+location via `mfilename('fullpath')`, so it runs correctly from
+`matlab/ctA2/` (its own folder) as the "Reproducing the CT-A2 figure"
+instructions above show, regardless of the caller's working directory.
 
 ## Simulation Parameters
 

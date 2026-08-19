@@ -69,9 +69,18 @@ fprintf('=====================================================================\n
 fprintf('  CT-A FIGURE -- rendering ctA2_sweep_summary.csv\n');
 fprintf('=====================================================================\n\n');
 
-assert(exist('ctA2_sweep_summary.csv','file') == 2, ...
-       'ctA2_sweep_summary.csv not found in pwd');
-T = readtable('ctA2_sweep_summary.csv');
+% --- Locate input CSV relative to this script's own file location -------
+% (T-13c fix: previously a bare readtable('ctA2_sweep_summary.csv') call,
+% which required the caller's pwd to contain the file directly and broke
+% when running the script from its own folder, matlab/ctA2/, since the
+% CSV lives at csv/ctA2/. Resolving via mfilename('fullpath') makes the
+% script correct regardless of the caller's pwd.)
+script_dir = fileparts(mfilename('fullpath'));
+csv_path = fullfile(script_dir, '..', '..', 'csv', 'ctA2', ...
+                     'ctA2_sweep_summary.csv');
+assert(exist(csv_path, 'file') == 2, ...
+       'ctA2_sweep_summary.csv not found at %s', csv_path);
+T = readtable(csv_path);
 T.processor = string(T.processor);
 
 Tm = sortrows(T(T.processor == "matched",    :), 'SNR_dB');
