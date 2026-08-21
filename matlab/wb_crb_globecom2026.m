@@ -49,12 +49,15 @@ M       = 256;                           % number of antennas
 N_RF    = 16;                            % number of RF chains (default)
 D_ap    = (M - 1) * d_ant;              % array aperture [m]
 r_RD    = 2 * D_ap^2 / lam_c;           % Rayleigh distance [m]
-r_fresnel = D_ap^2 / (4 * lam_c);       % radiating near-field (Fresnel) distance [m]
 Delta_f = 120e3;                         % subcarrier spacing [Hz]
 
 L       = 1;                             % single path (CRB clarity)
 theta_true_deg = 40;                     % default angle [deg]
 theta_true = theta_true_deg * pi / 180;
+% Effective beamfocused Rayleigh distance (EBRD), Hussain et al. Thm 2:
+%   r_EBRD < (r_RD/10) cos^2(theta).  Requires theta_true, so it is
+%   defined here rather than with the array block above.
+r_ebrd     = (2*D_ap^2/lam_c)/10 * cos(theta_true)^2;   % EBRD bound [m]
 r_true     = 5;                          % default range [m]
 omega_true = (2*pi*d_ant / lam_c) * cos(theta_true);
 c_chirp    = (pi * d_ant^2 / lam_c) * sin(theta_true)^2;
@@ -71,8 +74,8 @@ W     = (1/sqrt(M)) * exp(1j * 2 * pi * rand(M, N_RF));
 d_omega_d_theta = -(2*pi*d_ant/lam_c) * sin(theta_true);
 
 fprintf('  Array: M=%d, N_RF=%d, fc=%.0f GHz\n', M, N_RF, fc/1e9);
-fprintf('  Source: theta=%.0f deg, r=%.0f m (Fresnel=%.1f m, r_RD=%.1f m)\n', ...
-        theta_true_deg, r_true, r_fresnel, r_RD);
+fprintf('  Source: theta=%.0f deg, r=%.0f m (EBRD=%.4f m, r_RD=%.4f m)\n', ...
+        theta_true_deg, r_true, r_ebrd, r_RD);
 fprintf('  SNR=%d dB, N0=%.4f, N=%d snapshots\n', SNR_dB, N0_true, N_snap);
 fprintf('-------------------------------------------------------------\n\n');
 
@@ -344,7 +347,7 @@ h3a_wb = semilogy(r_sweep, sqrt(CRB_theta_r_wb)*180/pi, 'b-o', ...
          'MarkerFaceColor', 'b');
 h3a_fa = semilogy(r_sweep, sqrt(CRB_theta_r_fa)*180/pi, 'k:d', ...
          'LineWidth', 1.0, 'MarkerSize', IEEE_marker_size-2);
-h3a_eb = xline(r_fresnel, '-.', 'Color', [0 0.6 0], 'LineWidth', 0.8);
+h3a_eb = xline(r_ebrd, '-.', 'Color', [0 0.6 0], 'LineWidth', 0.8);
 xlabel('Range $r$ [m]', 'Interpreter', 'latex', 'FontSize', fig3_font);
 ylabel('$\sqrt{\mathrm{CRB}_\theta}$ [deg]', 'Interpreter', 'latex', 'FontSize', fig3_font);
 grid on; set(gca, 'FontSize', fig3_font);
@@ -361,7 +364,7 @@ semilogy(r_sweep, CRBr_r_wb_FJ, 'b-o', ...
          'MarkerFaceColor', 'b');
 semilogy(r_sweep, CRBr_r_fa_FJ, 'k:d', ...
          'LineWidth', 1.0, 'MarkerSize', IEEE_marker_size-2);
-xline(r_fresnel, '-.', 'Color', [0 0.6 0], 'LineWidth', 0.8);
+xline(r_ebrd, '-.', 'Color', [0 0.6 0], 'LineWidth', 0.8);
 xlabel('Range $r$ [m]', 'Interpreter', 'latex', 'FontSize', fig3_font);
 ylabel('$\sqrt{\mathrm{CRB}_r}$ [m]', 'Interpreter', 'latex', 'FontSize', fig3_font);
 grid on; set(gca, 'FontSize', fig3_font);
@@ -379,7 +382,7 @@ ax3b.Position(2) = 0.28;  ax3b.Position(4) = 0.62;
 
 % Shared horizontal legend below both subplots
 lgd3 = legend([h3a_nb, h3a_wb, h3a_fa, h3a_eb], ...
-              'NB compressed', 'WB compressed', 'WB full-array', 'NF (Fresnel) dist.', ...
+              'NB compressed', 'WB compressed', 'WB full-array', 'EBRD', ...
               'Interpreter', 'latex', 'FontSize', fig3_legend_font, ...
               'Orientation', 'horizontal', 'NumColumns', 4);
 set(lgd3, 'Units', 'normalized');
@@ -527,7 +530,7 @@ params = { ...
     'N_RF_default',   N_RF; ...
     'D_aperture_m',   D_ap; ...
     'r_RD_m',         r_RD; ...
-    'r_fresnel_m',    r_fresnel; ...
+    'r_EBRD_m',       r_ebrd; ...
     'Delta_f_Hz',     Delta_f; ...
     'L',              L; ...
     'theta_deg',      theta_true_deg; ...

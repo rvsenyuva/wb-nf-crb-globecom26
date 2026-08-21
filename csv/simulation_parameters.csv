@@ -6,7 +6,7 @@ M,256
 N_RF_default,16
 D_aperture_m,1.36607142857143
 r_RD_m,348.348214285714
-r_fresnel_m,43.5435267857143
+r_EBRD_m,20.4419123444979
 Delta_f_Hz,120000
 L,1
 theta_deg,40
