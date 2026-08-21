@@ -214,6 +214,16 @@ paragraph (Section IV).
 
 ## Revision Artefacts (Post-Submission Fig. 3 Legend/Label Correction)
 
+> **SUPERSEDED 2026-08-21 (R-07).** This section's characterisation of
+> `D_ap^2/(4*lambda_c)` as "the classical radiating near-field (Fresnel)
+> distance" is incorrect. That value equals `r_RD/8` and is neither
+> boundary of the radiating near-field region: Balanis gives
+> `0.62*sqrt(D_ap^3/lambda_c) = 9.56` m for the reactive/radiating
+> boundary and `r_RD = 348.35` m for the radiating/far-field boundary.
+> The T-12b/CT-L change recorded below replaced one wrong label with
+> another. See "Post-Submission EBRD Relocation (R-07)" below for the
+> correction, which changes the plotted quantity rather than its label.
+
 The vertical reference line in Fig. 3 (`fig3_crb_vs_range.pdf`, both
 panels) was previously labelled "EBRD" and attributed to the effective
 beamfocused Rayleigh distance metric of Hussain et al. This was a
@@ -404,6 +414,55 @@ location via `mfilename('fullpath')`, so it runs correctly from
 `matlab/ctA2/` (its own folder) as the "Reproducing the CT-A2 figure"
 instructions above show, regardless of the caller's working directory.
 
+## Revision Artefacts (Post-Submission EBRD Relocation, R-07)
+
+The vertical reference line in the CRB-vs-range figure
+(`fig3_crb_vs_range.pdf`, both panels) now marks the effective
+beamfocused Rayleigh distance (EBRD) of A. Hussain, A. Abdallah and
+A. M. Eltawil, "Redefining polar boundaries for near-field channel
+estimation for ultra-massive MIMO antenna array," IEEE Trans. Wireless
+Commun., vol. 24, no. 10, pp. 8193-8207, Oct. 2025. Theorem 2 there
+gives `r_EBRD < (r_RD/10) cos^2(theta)`, which at this array's default
+`theta = 40` deg evaluates to 20.4419 m.
+
+The previously plotted quantity was `D_ap^2/(4*lambda_c) = r_RD/8 =
+43.5435` m. That value was never the EBRD, and it is not a standard
+antenna-theory boundary under any label, so both the original "EBRD"
+label (pre-T-12b) and its "NF (Fresnel) dist." replacement (T-12b/CT-L)
+were wrong. The section above is marked superseded accordingly.
+
+Hussain et al. Section III-B works its example for a 256-element ULA at
+28 GHz -- this repository's exact array -- reporting `r_RD = 348` m and
+`r_EBRD = 34.8 cos^2(theta)` m. The EBRD bounds the region of finite
+beam depth and polar-domain sparsity; it governs beamfocusing geometry
+rather than the estimation bound, and is plotted for scale only.
+
+No CRB computation changed. The regenerated `fig3_crb_vs_range.csv`,
+`fig2_crb_vs_bw.csv` and `fig4_crb_vs_nrf.csv` were verified
+byte-identical to their committed versions (identical MD5) and were
+therefore not re-committed. The only data change is one row of
+`simulation_parameters.csv`.
+
+### Contents
+
+```
+matlab/wb_crb_globecom2026.m  - r_fresnel = D_ap^2/(4*lambda_c) replaced
+                                by r_ebrd = (2*D_ap^2/lam_c)/10 *
+                                cos(theta_true)^2; definition relocated
+                                below theta_true, which it now requires;
+                                console label and legend string updated
+figures/fig3_crb_vs_range.pdf - regenerated; vertical line at 20.44 m,
+                                legend entry "EBRD"
+csv/simulation_parameters.csv - row r_fresnel_m,43.5435267857143
+                                -> r_EBRD_m,20.4419123444979
+```
+
+This also corrects a knowledge-base defect: the derived-values ledger
+row K-09 carried the label `r_EBRD` against the formula
+`D_ap^2/(4 lambda_c)`. That mislabel originated in the ledger and
+propagated into both this script and the manuscript.
+
+
 ## Simulation Parameters
 
 | Parameter | Symbol | Value |
@@ -413,7 +472,7 @@ instructions above show, regardless of the caller's working directory.
 | Array elements | M | 256 |
 | RF chains | N_RF | 16 (default) |
 | Subcarrier spacing | Delta f | 120 kHz (5G NR numerology 3) |
-| Bandwidth sweep | B | 50-800 MHz |
+| Bandwidth sweep | B | 0.12-800 MHz |
 | Subcarriers (CRB) | K_s | 512 |
 | Paths | L | 1 |
 | Default angle | theta | 40 deg |
