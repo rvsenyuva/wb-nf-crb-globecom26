@@ -1,0 +1,3 @@
+FIM,K_s,n_retained_tol1em6,n_discarded_tol1em6,n_retained_tol1em12,n_discarded_tol1em12,cond_FULL_matrix,cond_RETAINED_subspace_tol1em6,cond_RETAINED_subspace_tol1em12,rcond_matlab
+J_nb,1,2,2,4,0,5752160392.61056,3145.32066363113,5752160392.61056,1.73587762863834e-10
+J_wb,512,2,2,4,0,6724179212.55254,3248.83224981016,6724179212.55254,1.48697618910319e-10
