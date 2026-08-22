@@ -462,6 +462,85 @@ row K-09 carried the label `r_EBRD` against the formula
 `D_ap^2/(4 lambda_c)`. That mislabel originated in the ledger and
 propagated into both this script and the manuscript.
 
+## Revision Artefacts (Post-Submission R-07 Correction Sprint Provenance, T-12c/T-12d)
+
+The EBRD relocation (R-07, above) and the accompanying camera-ready
+defect-register corrections drew on a set of production and diagnostic
+scripts developed during the correction sprint (2026-08-19 to
+2026-08-21). These are committed here as the provenance record for the
+corrected manuscript numbers, following this repository's existing
+practice of committing sprint-support code alongside the CSVs it
+produced.
+
+`wb_crb_d2_paperconfig.m` is the source of the corrected R-02 two-path
+sentence in the manuscript: the original `d = 2` configuration was
+computed with machinery that did not exist in this repository at the
+time, and the mismatch this produced (factors of 68x and 70x against
+the paper's default configuration) is what R-02 corrects.
+`wb_crb_headline_certify.m` re-certifies all five headline figures
+against the corrected pipeline (maximum deviation 1.526e-04 dB against
+a 1e-3 dB gate). `wb_crb_combiner_ensemble.m` provides the evidence
+against a D-invariance model considered and rejected during the sprint:
+across a combiner-draw ensemble, the variance ratio sd(D)/sd(Delta_GD)
+exceeds 1 at all tested bandwidths, with bootstrap confidence intervals
+entirely above 1 at 400 and 800 MHz.
+
+The remaining four scripts (`wb_crb_anchor_rank_diag.m`,
+`wb_crb_qc_check.m`, `wb_crb_qk_export.m`,
+`wb_crb_repeated_centre_sweep.m`) are diagnostics from the same sprint.
+None of their numbers enters the manuscript; they are the provenance
+trail for internal lessons recorded during the sprint.
+
+**Note on script dependencies:** unlike the Fig. 1-4 pipeline above,
+where each script only produces CSV outputs, one script in this set
+also consumes a CSV input. `wb_crb_combiner_ensemble.m` reads
+`stageA_A2_ensemble.csv` via a `loc_find_input` subfunction that
+searches `../csv/stageA/` (relative to `matlab/`) first and the
+script's own directory second; the CSV is committed at `csv/stageA/`
+to match the preferred path, following the same subfolder-plus-
+relative-path pattern already used for `stageD_D1_ctg.csv` above.
+Readers reusing any script from this set outside this repository
+should check for CSV input dependencies and their expected search
+paths before assuming a script is self-contained from its
+`csv/t12c/` or `csv/t12d/` outputs alone.
+
+### Contents
+
+```
+matlab/wb_crb_d2_paperconfig.m       - d=2 paper-configuration sweep
+csv/t12d/wb_crb_d2_paperconfig_*.csv - CJ, ensemble, legacy, proj outputs
+
+matlab/wb_crb_headline_certify.m     - headline figure certification
+csv/t12d/wb_crb_headline_certify_*.csv
+                                      - certification, cancellation,
+                                        projection, rank, and singular-
+                                        value outputs for the 5 headline
+                                        figures
+
+matlab/wb_crb_combiner_ensemble.m    - D-invariance refutation ensemble
+csv/stageA/stageA_A2_ensemble.csv    - input dependency (Stage-A
+                                        ensemble draws); read via
+                                        loc_find_input, which searches
+                                        ../csv/stageA/ (relative to
+                                        matlab/) before falling back to
+                                        the script's own directory
+csv/t12d/wb_crb_combiner_ensemble_*.csv
+                                      - draws, held-out, paired,
+                                        regression, and W=I anchor
+                                        outputs
+
+matlab/wb_crb_anchor_rank_diag.m     - diagnostic (anchor rank)
+csv/t12c/wb_crb_anchor_rank_diag_*.csv
+
+matlab/wb_crb_qc_check.m             - diagnostic (QC check)
+csv/t12c/wb_crb_qc_check_*.csv
+
+matlab/wb_crb_qk_export.m            - diagnostic (q_k export)
+csv/t12c/wb_crb_qk_export_*.csv
+
+matlab/wb_crb_repeated_centre_sweep.m - diagnostic (repeated centre sweep)
+csv/t12c/wb_crb_repeated_centre_sweep_20260819_202648.csv
+```
 
 ## Simulation Parameters
 
